@@ -1,0 +1,60 @@
+# ConsolePDU V0.0 Preview
+
+Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kenshin1215](https://github.com/kenshin1215)
+
+**公開測試版，尚未通過實機驗收。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.0/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
+
+請將 EXE 存在可寫入的新資料夾。首次測試請先移除非測試用途的串口設備。需要系統已具備 Microsoft Edge WebView2 Runtime，實體 Serial 另需轉接器驅動。執行時無需外網或安裝開發套件。GNU 版本會在 %LOCALAPPDATA%/ConsolePDU/runtime 快取內嵌的 Microsoft WebView2 載入器，每次載入前核對內容。Windows 需要允許寫入使用者資料夾。未使用 Windows Authenticode 簽署。
+
+## 日常操作
+
+- 連線後直接點終端機就能打字，按下按鍵就送出。是否要 Enter 執行由遠端程式決定。底部指令列可以先編輯，按 Enter 或「送出」傳送。上下方向鍵回看本次連線的最近 80 條指令，斷線即清空。請在終端內輸入密碼，避免進入指令歷史。
+- 右上方的相機會將目前 ConsolePDU 內容區存為 PNG，路徑為 Log 資料夾下的 Screenshots。包含可見 IP 和終端輸出，不含 Windows 標題列、外部 RDP 視窗或其他應用程式。分享前請檢查畫面。
+- 用太陽或月亮切換日夜模式。調色盤提供字型、字級、游標、文字和背景色，兩種模式分別保存。單色文字會統一標準 16 個 ANSI 顏色，設備明確指定的擴充色仍可能出現。
+- 自適應模式依視窗與字級計算行列。Setup 80×25、Diag 100×31、Shell 120×40 或 160×50 是可選範例。自訂支援 20–400 欄、5–180 列。固定模式優先縮小字型，最小 8 px，仍不足時可在終端區捲動。SSH 傳遞 PTY 尺寸，Telnet 在對方同意 NAWS 後通知行列。COM 無法強制改變韌體的顯示模式，請依實際機台選用行列數。
+- SSH 可連入已啟用 SSH 的 Windows 主機使用文字 Shell。圖形桌面請按 RDP，填入可到達的主機或既有隧道端點。程式開啟系統 mstsc，Windows 另行詢問密碼。程式不會建立 SSH 隧道、啟用遠端服務或變更防火牆。RDP 視窗獨立運作。
+- 勾選「使用 PDU」才顯示電源區。關閉會停止新查詢並保留設定，已送出的實體操作不會被取消。舊版有 PDU IP 而無開關設定時自動開啟。已移除 Profile UI，舊版已另存的組態留在原檔，程式只載入最後一次的設定。
+
+### EFI 鍵盤規則
+
+| 要做的事 | 操作 | 送出的資料 |
+|---|---|---|
+| 呼叫 Ctrl+P | 點終端後按 Ctrl+P，不用 Enter | 0x10 |
+| 單手操作 | 點「Ctrl 一次」，放開再按 P。Esc 取消 | 0x10，隨即解除 |
+| 不經實體鍵盤 | 點鍵盤圖示再點 ^P | 0x10 |
+| 直送 Ctrl+C、V、F | 終端取得焦點後按 Ctrl+Shift+F12，放開，再按所需的 Ctrl 組合 | Ctrl+C 為 0x03，V 為 0x16，F 為 0x06 |
+| 關閉直送 | 再按 Ctrl+Shift+F12 或點「Ctrl 直送」 | 恢復一般複製、貼上、搜尋，斷線自動解除 |
+
+直送模式下單按 P 仍為一般字母。Ctrl 配方向鍵或 F1–F12 使用 xterm 跳脫序列，鍵盤面板可預覽。Ctrl 本身的按下、放開及硬體掃描碼無法以這類字元連線等效傳送。需要實體按鍵狀態、BIOS 圖形畫面或 OS 尚未開機時，請使用 BMC 提供的遠端 KVM。
+
+
+
+## 使用
+
+- 開啟時被動掃描可用 COM，無需連線即可讀取已設定的 PDU。勾選送 Enter 只影響手動探測，會對各可開啟的埠傳送 CR。開啟串口本身可能影響部分板子的控制線。
+- Serial 為 8N1、無流控。點卡片選埠。綠燈代表近期有接收，橘燈代表 15 秒未收到資料，未必已斷電。已開啟的 COM 自動重試同一埠號。雙擊程式可多開，實體埠仍為獨占。
+- SSH 首次請透過其他可信方式核對 SHA-256 十六進位指紋。指紋依「主機:Port」分別記憶，指紋變更時會同時顯示新舊值，僅在確認主機重建或更換金鑰時才信任。優先使用 password。僅提供 keyboard-interactive 時，支援單次、隱藏輸入的 Password 或密碼提示，不支援 OTP 或多因素互動。Telnet 和 PDU HTTP 僅宜使用於可信的隔離網路。
+- Ctrl+C 選取時複製，未選取送中斷。右鍵或 Ctrl+V 逐行貼上，Ctrl+F 搜尋。小視窗用左上角按鈕開關設定，字級與貼上間隔可在側欄底部調整。Backspace 預設自動：SSH 送 DEL（0x7F），Serial 與 Telnet 送 BS（0x08），可在終端設定固定。
+- 預設輸出到使用者文件下 ConsolePDU/Logs。改完 Log 選項後按「新開 Log」或重新連線。紀錄接收內容，包含設備回顯，分享前請檢查敏感資料。
+- %APPDATA%/com.consolepdu.desktop/config.json 保存最後設定，SSH 和 PDU 密碼以目前使用者 DPAPI 加密。多開時共用設定，最後一次修改為下次啟動值。複製到其他帳號的密碼無法解密時會清空該欄並提示；設定檔損毀時會改名為 config.corrupt-時間.json 保留，再以預設值啟動。
+- PDU 每 5 秒讀取供電。先核對設備與藍框 Port，切電及 AC 重開會要求確認。先查詢靜音才能更改。蜂鳴器依賴韌體的 HTML 欄位，無法辨識時停止送出。若顯示待確認，請稍候再查詢，請勿連續操作。
+
+## PDU 相容性
+
+選擇型號後填入 IPv4、通訊埠和帳密，按 PDU 面板的重新整理按鈕。編輯連線欄位後會暫停輪詢，手動查詢後恢復。切換型號會清空 IP 和憑證。初次測試建議先查詢並比對實體面板，確認無誤後再用空載插座驗證。
+
+| 選單 | 連線與限制 | AC 重開 |
+|---|---|---|
+| Aviosys IP9258 | HTTP Basic，預設 TCP 80，固定四路。僅此型號顯示蜂鳴器。 | 1 至 999 秒 |
+| NETIO PowerPDU | [JSON API](https://www.netio-products.com/files/M2M-HTTP-JSON_NETIO-API-protocol_v2-6_.pdf)，啟用 netio.json 的讀寫權限。可分開輸入兩組帳密，ID 須由 1 連續編號。 | Action 2，將秒數換算為毫秒 |
+| Digital Loggers | [REST API](https://www.digital-loggers.com/rest.html)，須支援 HTTP Digest 和 physical_state 布林陣列。介面 Port 1 對應 API 索引 0。 | 使用設備 cycle |
+| APC rPDU2 | [Schneider 文件](https://www.se.com/us/en/faqs/FA156163/)及 [PowerNet 控制表](https://mibs.observium.org/object/PowerNet-PDU/rPDU2OutletSwitchedControlCommand)。只支援已開放 SNMPv2c 的單機 Switched Rack PDU，預設 UDP 161。使用 GETBULK，讀取及寫入 Community 分開填，寫入留空即唯讀。 | 使用設備 Reboot Duration |
+
+NETIO 與 DLI 可選 HTTPS，使用 Windows 信任鏈，憑證須符合 IP。HTTP 與 SNMPv2c 不提供傳輸加密，只在隔離管理網路使用。APC 不支援 SNMPv3、網路串接群組或索引與實體插座不符的機型。畫面按查詢結果顯示最多 128 路，操作前再次檢查數量和目標狀態。逾時時先重新查詢，避免重複切電。設備端群組或排程可能影響其他插座，請先核對設備設定。
+
+## 更新
+
+啟動時預設向 GitHub 查詢新正式版，可在設定關閉。離線可使用本機功能。先中斷 Console 並關閉其他視窗，確認更新後才下載。程式會驗證簽章、檔名與版本，執行新版啟動自測，再保留舊版 .bak 並替換 EXE。完成後重新開啟。若需回退，關閉所有視窗，將新檔另存後把備份改回 ConsolePDU.exe。測試版請手動下載。首次跨版本升級尚待驗證。
+
+原始碼暫不公開。第三方元件見 [授權聲明](THIRD_PARTY_NOTICES.txt)。
+
