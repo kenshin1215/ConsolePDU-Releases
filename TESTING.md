@@ -1,19 +1,23 @@
-# ConsolePDU V0.0.2 ｜ Muse 測試單
+# ConsolePDU V0.0.3 ｜ Muse 測試單
 
 請在 Windows 10 或 11 x64 測試機操作。首次驗證請使用沒有連接生產設備的電腦。啟動時程式會開啟可用 COM 被動監聽，部分轉接器可能改變控制線。若先前有設定 PDU，啟動時可能讀取狀態。
 
 ## 本版優先驗證
 
 1. 驗證 SHA-256 與本版 Release 一致。保留舊 EXE，關閉舊視窗再啟動。先取消自動更新檢查與不需要的 PDU 功能。
-2. 使用已知可用的 Telnet 或 SSH 測試設備。先失敗再重連，確認舊提示消失、清單第一列顯示遠端卡片、閒置 15 秒轉橘、收到一個字元轉綠。取消「送 Enter 探測」後重掃 COM，卡片應保留。中斷後應移除。
+2. 使用已知可用的 Telnet 或 SSH 測試設備。先失敗再重連，確認舊提示消失、清單第一列顯示遠端卡片、靜置 30 秒仍為綠燈，卡片不持續顯示終端輸出。取消「送 Enter 探測」後重掃 COM，卡片應保留。中斷後未收藏的遠端卡片應移除。
 3. 關閉錄製，重新連線確認沒有新增 Log。勾選後送出可辨識文字並確認機台回顯，停止後確認新回顯未被寫入。再次開啟應建立另一個檔案。
 4. 用可信任的 TTL 測試預覽、取消、等待與執行中停止。加入一行不支援的指令，應顯示行號並阻止整份腳本執行。詳見 [操作說明](LOCAL-TESTING.md)。
 5. IP9258 僅用已授權帳密查詢供電，核對實體面板。若遇 401，記下驗證類型與韌體版本，確認輪詢暫停、切電鎖定，勿重試猜測密碼。確認 PDU 訊息不影響 Console 連線燈。
+6. 用測試帳號按星號收藏，斷線重開後從底部重連，核對主機與 Port。確認 Telnet 不自動送密碼，SSH 核對主機指紋。移除收藏後重開確認消失。
+7. 停錄後點相機，再按住 Shift 點一次。核對 Screenshots 裡的 Console 圖只有可見終端，Window 圖包含側欄。勿分享含帳密的圖片。
+8. 兩個視窗分連不同測試端，按 X 或 Alt+F4 關閉一個，確認對端斷線、Log 末行完整、另一視窗可繼續使用。重測連線建立中與 USB 等待重連時關窗。離線自測見 [關閉視窗](LOCAL-TESTING.md#關閉視窗)。
+9. 出現 Error 5 時從設定頁記下操作名稱、發生時機及連線是否仍可使用。回報前遮蔽個資。
 
 ## 第一輪　不接硬體
 
-1. 從 [v0.0.2](https://github.com/kenshin1215/ConsolePDU-Releases/releases/tag/v0.0.2) 的 Assets 下載 **ConsolePDU.exe** 到可寫入的新資料夾。不要下載 Source code。用 PowerShell 執行 `Get-FileHash .\ConsolePDU.exe`，比對 Release 的 SHA256SUMS.txt。檔案沒有 Windows 發行者簽章。若公司政策攔截，請記錄提示交給 IT，勿關閉防護。
-2. 確認電腦已有 WebView2 Runtime。斷開外網，雙擊 EXE。預期顯示 V0.0.2 Preview 主畫面，沒有安裝精靈或缺 DLL 的訊息。重開五次，再同時開兩個視窗，關掉一個，另一個仍可操作。
+1. 從 [v0.0.3](https://github.com/kenshin1215/ConsolePDU-Releases/releases/tag/v0.0.3) 的 Assets 下載 **ConsolePDU.exe** 到可寫入的新資料夾。不要下載 Source code。用 PowerShell 執行 `Get-FileHash .\ConsolePDU.exe`，比對 Release 的 SHA256SUMS.txt。檔案沒有 Windows 發行者簽章。若公司政策攔截，請記錄提示交給 IT，勿關閉防護。
+2. 確認電腦已有 WebView2 Runtime。斷開外網，雙擊 EXE。預期顯示 V0.0.3 Preview 主畫面，沒有安裝精靈或缺 DLL 的訊息。重開五次，再同時開兩個視窗，關掉一個，另一個仍可操作。
 3. 切換日夜、字色、字級、隱藏 PDU，重新啟動確認設定保留。切換 Setup 80×25、Diag 100×31、Shell 120×40 與自適應。以 100% 和 150% 縮放檢查按鈕是否可達。高度不足可捲動。點相機，確認 Log 資料夾下 Screenshots 有可讀 PNG。
 4. 有外網時手動檢查更新。尚無新正式版時應正常提示。離線查詢失敗不應影響 Console。遇到意外版本請先停止。
 

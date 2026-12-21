@@ -1,8 +1,8 @@
-# ConsolePDU V0.0.2 Preview
+# ConsolePDU V0.0.3 Preview
 
 Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kenshin1215](https://github.com/kenshin1215)
 
-**公開測試版，尚未通過實機驗收。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.2/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
+**公開測試版，尚未通過實機驗收。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.3/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
 
 請將 EXE 存在可寫入的新資料夾。首次測試請先移除非測試用途的串口設備。需要系統已具備 Microsoft Edge WebView2 Runtime，實體 Serial 另需轉接器驅動。執行時無需外網或安裝開發套件。GNU 版本會在 %LOCALAPPDATA%/ConsolePDU/runtime 快取內嵌的 Microsoft WebView2 載入器，每次載入前核對內容。Windows 需要允許寫入使用者資料夾。未使用 Windows Authenticode 簽署。
 
@@ -10,16 +10,20 @@ Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kensh
 
 [變更清單](CHANGELOG.md) · [內網與 TTL 操作說明](LOCAL-TESTING.md) · [UEFI 範例](examples/uefi-version.ttl)
 
-測試版請手動下載。若使用過舊的同版本號測試檔，請比對 Release 的 SHA256SUMS.txt。此版在 Telnet 或 SSH 連線時會把遠端卡片列在 COM 上方。內網使用者可在設定取消「啟動時自動檢查更新」。
+測試版請手動下載。若使用過舊的同版本號測試檔，請比對 Release 的 SHA256SUMS.txt。內網使用者可在設定取消「啟動時自動檢查更新」。
 
 - 點「巨集 TTL」選擇腳本，確認內容及目標後執行。支援部分 Tera Term 語法，未支援的指令會阻止執行。
 - Log 預設勾選「錄製」。取消後等到「已關閉」再輸入敏感資料，重新勾選會另開新檔。
-- 遠端連線建立後立即亮綠燈。閒置 15 秒後轉橘，收到資料恢復綠燈。
+- **遠端收藏**　Telnet 或 SSH 連線成功後按星號，保存主機、Port 與帳密。斷線後收藏排在底部，點選重連後回到頂端，按 × 可移除。密碼由目前 Windows 使用者的 DPAPI 保護。Telnet 以明文傳輸，請核對登入提示後再手動送出帳密。
+- **連線狀態**　Telnet 和 SSH 等待輸入時維持綠燈，卡片不再持續顯示終端輸出。綠燈代表尚未偵測到斷線，網路中斷可能延後才會發現。Serial 保留 15 秒無資料轉橘的提示。
+- **關閉視窗**　按 X 或 Alt+F4 會停止待送操作與 USB 重連，釋放該視窗的 Console 連線，寫完並關閉 Log。其他視窗可繼續使用。若驅動卡住，約兩秒後退出，最後的資料可能未完整寫入。
+- **PNG 截圖**　點相機只存可見終端，按住 Shift 再點可存整個程式內容區。檔案放在 Log 資料夾下的 Screenshots，停錄時也能截圖。
+- **錯誤診斷**　設定頁可查看本次視窗最近八筆錯誤。遇到 Error 5 時，請記下操作名稱與發生時機，方便區分連線、錄製或其他操作。
 
 ## 日常操作
 
 - 連線後直接點終端機就能打字，按下按鍵就送出。是否要 Enter 執行由遠端程式決定。底部指令列可以先編輯，按 Enter 或「送出」傳送。上下方向鍵回看本次連線的最近 80 條指令，斷線即清空。請在終端內輸入密碼，避免進入指令歷史。
-- 右上方的相機會將目前 ConsolePDU 內容區存為 PNG，路徑為 Log 資料夾下的 Screenshots。包含可見 IP 和終端輸出，不含 Windows 標題列、外部 RDP 視窗或其他應用程式。分享前請檢查畫面。
+- 截圖可能包含 IP、帳密和終端輸出，不含 Windows 標題列、外部 RDP 視窗或其他應用程式。分享前請檢查畫面。
 - 用太陽或月亮切換日夜模式。調色盤提供字型、字級、游標、文字和背景色，兩種模式分別保存。單色文字會統一標準 16 個 ANSI 顏色，設備明確指定的擴充色仍可能出現。
 - 自適應模式依視窗與字級計算行列。Setup 80×25、Diag 100×31、Shell 120×40 或 160×50 是可選範例。自訂支援 20–400 欄、5–180 列。固定模式優先縮小字型，最小 8 px，仍不足時可在終端區捲動。SSH 傳遞 PTY 尺寸，Telnet 在對方同意 NAWS 後通知行列。COM 無法強制改變韌體的顯示模式，請依實際機台選用行列數。
 - SSH 可連入已啟用 SSH 的 Windows 主機使用文字 Shell。圖形桌面請按 RDP，填入可到達的主機或既有隧道端點。程式開啟系統 mstsc，Windows 另行詢問密碼。程式不會建立 SSH 隧道、啟用遠端服務或變更防火牆。RDP 視窗獨立運作。
@@ -46,7 +50,7 @@ Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kensh
 - SSH 首次請透過其他可信方式核對 SHA-256 十六進位指紋。指紋依「主機:Port」分別記憶，指紋變更時會同時顯示新舊值，僅在確認主機重建或更換金鑰時才信任。優先使用 password。僅提供 keyboard-interactive 時，支援單次、隱藏輸入的 Password 或密碼提示，不支援 OTP 或多因素互動。Telnet 和 PDU HTTP 僅宜使用於可信的隔離網路。
 - Ctrl+C 選取時複製，未選取送中斷。右鍵或 Ctrl+V 逐行貼上，Ctrl+F 搜尋。小視窗用左上角按鈕開關設定，字級與貼上間隔可在側欄底部調整。Backspace 預設自動：SSH 送 DEL（0x7F），Serial 與 Telnet 送 BS（0x08），可在終端設定固定。
 - 預設輸出到使用者文件下 ConsolePDU/Logs。改完 Log 選項後按「新開 Log」或重新連線。紀錄接收內容，包含設備回顯，分享前請檢查敏感資料。
-- %APPDATA%/com.consolepdu.desktop/config.json 保存最後設定，SSH 和 PDU 密碼以目前使用者 DPAPI 加密。多開時共用設定，最後一次修改為下次啟動值。複製到其他帳號的密碼無法解密時會清空該欄並提示；設定檔損毀時會改名為 config.corrupt-時間.json 保留，再以預設值啟動。
+- %APPDATA%/com.consolepdu.desktop/config.json 保存最後設定，遠端收藏、SSH 和 PDU 的密碼以目前使用者 DPAPI 加密。多開時共用設定，最後一次修改為下次啟動值。複製到其他帳號的密碼無法解密時會清空該欄並提示；設定檔損毀時會改名為 config.corrupt-時間.json 保留，再以預設值啟動。
 - PDU 每 5 秒讀取供電。先核對設備與藍框 Port，切電及 AC 重開會要求確認。IP9258 先按「讀取蜂鳴器」才能改變排插聲音設定。HTTP 401 會暫停輪詢，請按「診斷」查看結果。蜂鳴器依賴韌體的 HTML 欄位，無法辨識時停止送出。若顯示待確認，請稍候再查詢，請勿連續操作。
 
 ## PDU 相容性
