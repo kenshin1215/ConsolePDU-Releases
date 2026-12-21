@@ -1,10 +1,20 @@
-# ConsolePDU V0.0 Preview
+# ConsolePDU V0.0.2 Preview
 
 Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kenshin1215](https://github.com/kenshin1215)
 
-**公開測試版，尚未通過實機驗收。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.0/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
+**公開測試版，尚未通過實機驗收。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.2/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
 
 請將 EXE 存在可寫入的新資料夾。首次測試請先移除非測試用途的串口設備。需要系統已具備 Microsoft Edge WebView2 Runtime，實體 Serial 另需轉接器驅動。執行時無需外網或安裝開發套件。GNU 版本會在 %LOCALAPPDATA%/ConsolePDU/runtime 快取內嵌的 Microsoft WebView2 載入器，每次載入前核對內容。Windows 需要允許寫入使用者資料夾。未使用 Windows Authenticode 簽署。
+
+## 本版重點
+
+[變更清單](CHANGELOG.md) · [內網與 TTL 操作說明](LOCAL-TESTING.md) · [UEFI 範例](examples/uefi-version.ttl)
+
+測試版請手動下載。若使用過舊的同版本號測試檔，請比對 Release 的 SHA256SUMS.txt。此版在 Telnet 或 SSH 連線時會把遠端卡片列在 COM 上方。內網使用者可在設定取消「啟動時自動檢查更新」。
+
+- 點「巨集 TTL」選擇腳本，確認內容及目標後執行。支援部分 Tera Term 語法，未支援的指令會阻止執行。
+- Log 預設勾選「錄製」。取消後等到「已關閉」再輸入敏感資料，重新勾選會另開新檔。
+- 遠端連線建立後立即亮綠燈。閒置 15 秒後轉橘，收到資料恢復綠燈。
 
 ## 日常操作
 
@@ -37,7 +47,7 @@ Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kensh
 - Ctrl+C 選取時複製，未選取送中斷。右鍵或 Ctrl+V 逐行貼上，Ctrl+F 搜尋。小視窗用左上角按鈕開關設定，字級與貼上間隔可在側欄底部調整。Backspace 預設自動：SSH 送 DEL（0x7F），Serial 與 Telnet 送 BS（0x08），可在終端設定固定。
 - 預設輸出到使用者文件下 ConsolePDU/Logs。改完 Log 選項後按「新開 Log」或重新連線。紀錄接收內容，包含設備回顯，分享前請檢查敏感資料。
 - %APPDATA%/com.consolepdu.desktop/config.json 保存最後設定，SSH 和 PDU 密碼以目前使用者 DPAPI 加密。多開時共用設定，最後一次修改為下次啟動值。複製到其他帳號的密碼無法解密時會清空該欄並提示；設定檔損毀時會改名為 config.corrupt-時間.json 保留，再以預設值啟動。
-- PDU 每 5 秒讀取供電。先核對設備與藍框 Port，切電及 AC 重開會要求確認。先查詢靜音才能更改。蜂鳴器依賴韌體的 HTML 欄位，無法辨識時停止送出。若顯示待確認，請稍候再查詢，請勿連續操作。
+- PDU 每 5 秒讀取供電。先核對設備與藍框 Port，切電及 AC 重開會要求確認。IP9258 先按「讀取蜂鳴器」才能改變排插聲音設定。HTTP 401 會暫停輪詢，請按「診斷」查看結果。蜂鳴器依賴韌體的 HTML 欄位，無法辨識時停止送出。若顯示待確認，請稍候再查詢，請勿連續操作。
 
 ## PDU 相容性
 
@@ -45,7 +55,7 @@ Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kensh
 
 | 選單 | 連線與限制 | AC 重開 |
 |---|---|---|
-| Aviosys IP9258 | HTTP Basic，預設 TCP 80，固定四路。僅此型號顯示蜂鳴器。 | 1 至 999 秒 |
+| Aviosys IP9258 | 供電查詢支援 HTTP Basic 和 Digest，預設 TCP 80，固定四路。僅此型號顯示蜂鳴器。 | 1 至 999 秒 |
 | NETIO PowerPDU | [JSON API](https://www.netio-products.com/files/M2M-HTTP-JSON_NETIO-API-protocol_v2-6_.pdf)，啟用 netio.json 的讀寫權限。可分開輸入兩組帳密，ID 須由 1 連續編號。 | Action 2，將秒數換算為毫秒 |
 | Digital Loggers | [REST API](https://www.digital-loggers.com/rest.html)，須支援 HTTP Digest 和 physical_state 布林陣列。介面 Port 1 對應 API 索引 0。 | 使用設備 cycle |
 | APC rPDU2 | [Schneider 文件](https://www.se.com/us/en/faqs/FA156163/)及 [PowerNet 控制表](https://mibs.observium.org/object/PowerNet-PDU/rPDU2OutletSwitchedControlCommand)。只支援已開放 SNMPv2c 的單機 Switched Rack PDU，預設 UDP 161。使用 GETBULK，讀取及寫入 Community 分開填，寫入留空即唯讀。 | 使用設備 Reboot Duration |

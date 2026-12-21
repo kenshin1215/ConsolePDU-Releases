@@ -1,16 +1,24 @@
-# ConsolePDU V0.0 Preview · Windows 10/11 x64
+# ConsolePDU V0.0.2 Preview · Windows 10/11 x64
 
-作者 [@kenshin1215](https://github.com/kenshin1215) · 首次公開測試，尚未通過實機驗收。請只在授權測試環境使用。
+作者 [@kenshin1215](https://github.com/kenshin1215) · 公開測試版
 
-下載 Assets 的 **ConsolePDU.exe** 到可寫入的新資料夾。已有 WebView2 Runtime 即可免安裝啟動。可用 SHA256SUMS.txt 核對檔案。exe.sig 供程式更新驗證，EXE 未作 Windows Authenticode 簽署。GitHub 自動產生的 Source code 壓縮檔只有公開文件。
+**[下載 ConsolePDU.exe](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.2/ConsolePDU.exe)** · [內網操作說明](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.0.2/LOCAL-TESTING.md) · [測試單](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.0.2/TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
 
-[測試步驟與預期結果](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.0.0/TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
+只需下載 EXE。請放入可寫入的新資料夾，保留舊版。電腦須已有 WebView2 Runtime。程式只會提示正式版更新，這次請手動下載。若曾使用同名的內部測試版，請核對以下 SHA-256。此發行檔包含遠端 Console 卡片。
 
-- 支援 Serial、Telnet、SSH PTY，多開視窗、COM 探測及重連、自動 Log、截圖、日夜配色、EFI 快捷鍵與固定行列。
-- 可隱藏 PDU 面板。內建 Aviosys IP9258、NETIO JSON、Digital Loggers REST、APC rPDU2 驅動。先唯讀核對，切電僅限專用空載排插。
-- 修正中斷時舊連線事件干擾、SSH 密碼回覆範圍、APC 表尾判斷和 WebView2 快取復原。加入自測異常診斷。
-- 預設啟動時檢查正式版更新，可關閉。需使用者確認才下載安裝。測試版由此頁手動下載。
+`858B3D3FAF97218DF3B4C2722A4F4EBC8B2DF7CC25774E7A615A4235E148C6F4`
 
-本機已通過 29 項 Rust 測試、獨立成品簽章驗證、EFI 按鍵測試、12 種視窗尺寸及 20 次 EXE 啟動自測。先前內部版本曾發生一次結束碼 101，本次未重現，根因仍未確認。
+## 本版變更
 
-尚待另一台乾淨電腦、USB 重插、Linux 和 BIOS SSH、實體 PDU 與跨版本更新驗證。測試中請勿連接生產負載。
+- **Telnet 與 SSH**　左側清單第一列顯示目前的協定、主機、通訊埠及提示字串。掃描 COM 時保留，點卡片可回到終端輸入。中斷時移除。
+- **狀態燈**　建立連線時亮藍燈，遠端連線建立後立即亮綠燈。15 秒沒收到資料時顯示橘色「已連線，閒置」，收到下一個字元即恢復。重新連線會清除舊的 Console 錯誤提示，PDU 錯誤獨立顯示。
+- **Log**　新增「錄製」開關，預設開啟並記住選擇。連線中停錄會寫完並關閉舊檔，重新勾選時另開新檔。建立紀錄檔失敗時保留已建立的 Console 連線並提示。
+- **TTL 巨集**　可選取 UTF-8 或 Big5 的 .ttl，預覽、檢查語法、確認目標後執行。支援常用傳送、等待、固定次數迴圈與部分條件跳轉。遇到不支援語法會在執行前停止。中斷連線會停止巨集，已送出的指令無法撤回。
+- **Aviosys IP9258**　調整 HTTP 標頭格式。供電查詢支援 Basic 及設備要求的 Digest 協商，不自動重送切電命令。驗證遭拒時暫停輪詢，可在「診斷」查看最近結果。「讀取蜂鳴器」會讀取排插本體的聲音設定。
+
+## 測試與限制
+
+- 本機通過 32 項 Rust 測試、6 項 JavaScript 測試、12 種視窗尺寸、10 次啟動自測及成品更新簽章驗證。EXE 未作 Windows Authenticode 簽署。
+- TTL 支援部分語法，請先檢查內容。[UEFI 範例](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.0.2/examples/uefi-version.ttl) 僅適用於空白的 Shell> 提示列。執行前確認設備和當前輸入狀態。
+- IP9258 的 401 與遠端初連提示仍待現場驗證。先查詢並核對面板。電源操作限獲准的空載測試設備。跨版本自動更新尚待實測。
+- 關閉錄製不會清除舊檔、截圖或終端畫面。回報前請移除帳密與機台資訊。

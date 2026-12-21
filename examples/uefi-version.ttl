@@ -1,0 +1,9 @@
+; ConsolePDU - run only at an idle, empty UEFI Shell> prompt.
+timeout = 5
+flushrecv
+sendln
+wait 'Shell>'
+if result=0 goto done
+sendln 'ver'
+:done
+end
