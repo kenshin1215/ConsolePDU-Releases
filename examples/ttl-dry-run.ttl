@@ -1,0 +1,25 @@
+; Local smoke test. No remote input or PDU operations.
+; Keep Log recording on and enable exec capture to see both streams.
+i = 0
+do
+    i = i + 1
+    call report
+    exec 'cmd.exe /d /c "echo TTL_OK & echo TTL_ERR 1>&2 & exit /b 7"' 'hide' 1
+    if result = 7 then
+        dispstr 'PASS exit=7' #13#10
+        logwrite 'PASS exit=7' #13#10
+    else
+        dispstr 'FAIL' #13#10
+        end
+    endif
+    mpause 500
+loop while i < 2
+end
+
+:report
+getdate stamp '%Y-%m-%d %H:%M:%S'
+sprintf2 line 'TTL %02d / 02    %s' i stamp
+settitle line
+dispstr line #13#10
+logwrite line #13#10
+return

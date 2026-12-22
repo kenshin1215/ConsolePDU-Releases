@@ -1,6 +1,6 @@
-# ConsolePDU V0.0.3 內網測試版（含收藏）
+# ConsolePDU V0.0.4 內網測試版
 
-單獨攜帶 ConsolePDU.exe 即可。Windows 10/11 x64 需已有 WebView2 Runtime。範例和文件可選。建議到設定取消「啟動時自動檢查更新」。內網查詢、腳本與錄製不需要外網、AI、Python 或 Tera Term。
+單獨攜帶 ConsolePDU.exe 即可。Windows 10/11 x64 需已有 WebView2 Runtime。範例和文件可選。建議到設定取消「啟動時自動檢查更新」。內建功能不需要外網、AI、Python 或 Tera Term。外部命令的相依環境需另備。
 
 ## 遠端 Console
 
@@ -15,18 +15,44 @@ Telnet 和 SSH 建立連線後亮綠燈。等待命令輸入時即使長時間�
 
 按相機只存可見的終端區域，Shift＋點相機可存整個程式內容區。兩者都在 Log 資料夾下的 Screenshots，檔名以 Console 或 Window 開頭。即使關閉 Log，手動截圖仍可用。截圖沒有遮蔽終端內的文字，分享前請自行確認。
 
-## 選取腳本
+## TTL 腳本編輯與執行
 
-1. 先連 Serial、Telnet 或 SSH，核對目的設備和提示字元。不要在 BIOS Setup 選單或未清空的命令列測試範例。
-2. 按底部「巨集 TTL」→「選擇 .ttl 檔」。預設 UTF-8，舊檔可選 Big5。預覽可能顯示腳本中的密碼，請勿截圖分享。僅執行自己確認過的檔案。
-3. 檢查內容、換行設定與目標，按「執行到目前連線」，確認後才送出。紅色停止按鈕顯示行號。執行時避免手動輸入。停止不會撤銷已送出的指令。斷線或 USB 重連會終止巨集。
-4. 範例 uefi-version.ttl 僅適用於已進入 UEFI Shell 且輸入行完全空白的測試板。先送一次 Enter，五秒內收到 Shell> 才送 ver。若沒有匹配，直接結束。不要用於登入提示或 BIOS 功能選單。
+1. 按下「巨集 TTL」，直接輸入或選取 .ttl。可以離線編輯。支援 UTF-8 和 Big5，開啟後若有亂碼，請在修改前切換編碼。星號表示尚未儲存。語法檢查會標示錯誤行，按「前往錯誤行」可選取該行。
+2. 「儲存」或 Ctrl+S 寫回目前檔案。尚未選檔時會詢問位置。「另存 .ttl」或 Ctrl+Shift+S 可以保留原檔。Big5 無法表示的字元會阻止存檔，可另存為 UTF-8。一般儲存會檢查原檔是否遭修改。關閉編輯器仍會保留草稿，退出程式會丟失未儲存的內容。
+3. 連線後請核對目標及整份腳本。「執行到目前連線」使用編輯器最新內容，不必先儲存。若有外部程式，另有一次授權確認，涵蓋整次執行的所有迴圈與副程式。確認後會直接執行變數組合出的命令。請勿執行來源不明的腳本。
+4. 執行時按紅色停止按鈕可中止。斷線或 USB 重連也會停止。執行期間請避免手動輸入。已送出的指令或已發生的切電無法撤回，停止腳本可能讓設備維持斷電。先用 [不切電範例](examples/ttl-dry-run.ttl) 測試。另一份 uefi-version.ttl 會送出 Enter 和 ver，僅限空白的 UEFI Shell 提示列。
 
-### 支援範圍
+### 本機 Python 與 BAT
 
-內建 TTL 子集。支援 send、sendln、wait、timeout、mtimeout、pause、mpause、flushrecv、end、標籤、goto、if result 比較後 goto、固定次數 for/next 和開頭常數。數值按鍵限 ASCII 0–127，例如 send #16 為 Ctrl+P。wait 只看巨集開始後的新資料，未設逾時會持續等到停止。等待超時且下一行未處理 result 時停止。sendln 使用目前換行設定。文字輸出和收到的提示按 UTF-8 處理。腳本最大 256 KiB，最多執行 100000 步。
+exec 的四個參數依序為命令字串或變數、視窗模式、是否等待、工作目錄。後三項可依序省略。預設 show、0、繼承程式目錄環境。請在第四項指定工作目錄，含空格的程式路徑請用雙引號包住，再以單引號包住整個命令。
 
-不支援任意 Tera Term 腳本，例如 connect、exec、include、waitregex、檔案操作、複雜運算及迴圈變數展開。遇到不支援語法會先拒絕整份腳本。語法通過仍需確認命令本身與機台相容。
+~~~ttl
+; 下列兩個檔案需自行準備，僅示範參數
+pwrCmd = 'python "D:\Lab Tools\check.py"'
+exec pwrCmd 'hide' 1 'D:\Lab Tools'
+if result = 0 then
+    exec '"D:\Lab Tools\report.bat" 1' 'hide' 1 'D:\Lab Tools'
+else
+    dispstr 'Check failed' #13#10
+endif
+~~~
+
+- 命令在執行 ConsolePDU 的 Windows 使用者帳號下執行，具備該帳號權限。使用 Python 需已備妥解譯器及所需套件。ConsolePDU 本身無需 Python。BAT、CMD 經 Windows cmd.exe 執行。外部程式可自行連網或控制 PDU，不受內建 PDU 按鈕的確認流程限制。
+- show / hide 控制主控台視窗，外部 GUI 可自行顯示。等待值 1 會等到程式結束，result 為退出碼。0 不等待，成功啟動時回傳 0。無法建立程序時為 -1，BAT 內部錯誤則由 cmd.exe 回報。請在下一個會改寫 result 的命令前檢查它。非同步程序在巨集正常結束後可繼續到完成或連線關閉，並行上限 8。
+- 預設不記錄外部輸出。啟用 Log 並勾選 exec 輸出後，stdout 和 stderr 各保留前 256 KiB，按 UTF-8 解讀，串流關閉時分別送入當時的 Log，順序可能與原畫面不同。請留意機密資料，停錄後不補寫。
+
+### 相容範圍
+
+| 類別 | 本版支援 |
+| --- | --- |
+| 流程 | do / loop，可加 while 或 until。while / endwhile、for / next、break、continue、if 條件 then / else / endif、if 條件 goto 或 call、goto、:label、call / return、end |
+| 運算 | 字串與整數賦值、括號、+ - * / %、比較 = <> != > < >= <=、and or xor not。整數運算以 JavaScript 安全整數範圍為限 |
+| 字串 | strcopy 從第 1 個字元起算、strconcat、strsplit 單字元分隔至 groupmatchstr1–9、int2str、str2int、sprintf2 常用 %s %d %i %u %o %x %X %c %% 與固定寬度補零 |
+| 時間 | getdate、gettime 使用本機時間，預設 YYYY-MM-DD、HH:MM:SS。支援 %Y %y %m %d %H %M %S %I %p %w %j %% |
+| 終端 | send、sendln、wait、timeout、mtimeout、pause、mpause、flushrecv、dispstr、logwrite、settitle。#13 為 CR，#10 為 LF，#16 為 Ctrl+P。settitle 在執行結束後還原。logwrite 僅寫入已開啟的 Log |
+| 提示後略過 | restoresetup、logautoclosemode、changedir、logopen、logclose、messagebox。這些指令不會切換目錄、控制 Log 或暫停等待使用者回覆 |
+
+支援分號行尾註解及 /* … */。wait 只看執行後的新資料，timeout 與 mtimeout 合計為 0 時持續等待，逾時後若下一條為 if 可處理 result = 0，否則停止。檔案上限 256 KiB，每次最多 100 萬步、128 層副程式呼叫。未實作完整 Tera Term，例如 connect、include、waitregex、檔案指令及完整 printf / 時區語法。檢查通過仍可能有執行期錯誤。
 
 ## Log
 

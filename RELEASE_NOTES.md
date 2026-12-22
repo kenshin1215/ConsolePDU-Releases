@@ -1,23 +1,26 @@
-# ConsolePDU V0.0.3 Preview · Windows 10/11 x64
+# ConsolePDU V0.0.4 Preview · Windows 10/11 x64
 
 作者 [@kenshin1215](https://github.com/kenshin1215) · 公開測試版
 
-**[下載 ConsolePDU.exe](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.3/ConsolePDU.exe)** · [內網操作說明](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.0.3/LOCAL-TESTING.md) · [測試單](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.0.3/TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
+**[下載 ConsolePDU.exe](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.4/ConsolePDU.exe)** · [內網操作說明](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.0.4/LOCAL-TESTING.md) · [測試單](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.0.4/TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
 
 只需下載 EXE。請放入可寫入的新資料夾，保留舊版。電腦須已有 WebView2 Runtime。程式只會提示正式版更新，這次請手動下載。若曾使用同名的內部測試版，請核對以下 SHA-256。
 
-    4CA5EEEAF1BEC6F9476A502C316D4A96091123D2CBF47BE549E566FD1BB967B5
+    DD235A5BE4A474E0669393F91421179C75D699438B7388150C65ABECEC3819F3
 
-## 自 v0.0.2 以來的變更
+## 自 v0.0.3 以來的變更
 
-- **遠端收藏**　Telnet 或 SSH 連線成功後按星號，保存主機、Port 與帳密。斷線後收藏排在底部，點選重連後回到頂端，按 × 可移除。密碼由目前 Windows 使用者的 DPAPI 保護。Telnet 以明文傳輸，請核對登入提示後再手動送出帳密。
-- **連線狀態**　Telnet 和 SSH 等待輸入時維持綠燈，卡片不再持續顯示終端輸出。綠燈代表尚未偵測到斷線，網路中斷可能延後才會發現。Serial 保留 15 秒無資料轉橘的提示。
-- **關閉視窗**　按 X 或 Alt+F4 會停止待送操作與 USB 重連，釋放該視窗的 Console 連線，寫完並關閉 Log。其他視窗可繼續使用。若驅動卡住，約兩秒後退出，最後的資料可能未完整寫入。
-- **PNG 截圖**　點相機只存可見終端，按住 Shift 再點可存整個程式內容區。檔案放在 Log 資料夾下的 Screenshots，停錄時也能截圖。
-- **錯誤診斷**　設定頁可查看本次視窗最近八筆錯誤。遇到 Error 5 時，請記下操作名稱與發生時機，方便區分連線、錄製或其他操作。
+- **TTL 編輯器**　直接修改腳本、即時檢查語法、跳到錯誤行。星號標示未儲存的變更。可用 Ctrl+S 儲存或 Ctrl+Shift+S 另存，執行時採用最新編輯內容。
+- **壓力測試流程**　新增 do / loop、while / endwhile、多行 if / else / endif、call / return、整數運算、時間與字串處理。支援單個等號比較、行尾註解和 #13、#10。
+- **本機外部程式**　exec 可指定命令、show 或 hide、等待旗標與工作目錄。等待後可用 result 檢查退出碼。可選擇將 stdout 和 stderr 寫入 Log。
+- **畫面與紀錄**　支援 dispstr、logwrite、settitle。對 changedir、logopen 等六種相容指令，執行前會列出並略過。Log 由側欄設定控制。
+
+**請先確認整份腳本和外部程式。** exec 會在本機 Windows 執行，可能直接切換 PDU 電源。每次執行含 exec 的腳本會額外詢問一次，迴圈內不再重複詢問。只有呼叫 Python 的腳本需要自備 Python 環境。
+
+[下載不切電 TTL 範例](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.4/ttl-dry-run.ttl) · 預期兩次 PASS exit=7，範例刻意回傳 7 測試錯誤分支，不會送出遠端指令。
 
 ## 測試與限制
 
-- 已通過 36 項 Rust 測試、6 項 JavaScript 測試、本機啟動自測、雙視窗 Telnet 回送關窗測試及更新簽章驗證。尚未取得 Windows Authenticode 發行者簽章。
-- 實體 COM 插拔、現場 SSH、Error 5 和 IP9258 的 HTTP 401 仍待實機驗證。PDU 請先只查詢供電並核對面板。跨版本自動更新尚待實測。
-- 回報問題前請遮蔽帳密、內網位址與機台資料。請勿上傳設定檔。
+- 通過 42 項 Rust 測試、13 項 JavaScript 測試、Chrome 12 種版面尺寸、EXE 啟動自測及更新簽章驗證。已在本機實跑 Python、BAT 和 cmd，未操作實體 PDU。
+- 僅支援 TTL 子集，請參閱內網操作說明。現場壓測腳本、實體 COM 插拔、SSH、Error 5 和 IP9258 HTTP 401 仍待驗收。請勿上傳含帳密的腳本或 Log。
+- 尚未取得 Windows Authenticode 發行者簽章。跨版本自動更新尚待實測。
