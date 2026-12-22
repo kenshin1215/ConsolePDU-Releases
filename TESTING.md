@@ -1,8 +1,16 @@
-# ConsolePDU V0.0.4 ｜ Muse 測試單
+# ConsolePDU V0.0.5 ｜ Muse 測試單
 
 請在 Windows 10 或 11 x64 測試機操作。首次驗證請使用沒有連接生產設備的電腦。啟動時程式會開啟可用 COM 被動監聽，部分轉接器可能改變控制線。若先前有設定 PDU，啟動時可能讀取狀態。
 
-## V0.0.4 巨集驗收
+## V0.0.5 優先驗收
+
+1. 先確認下方下載步驟和 SHA-256。開啟測試用 Console，關閉 PDU。載入 [互動圈數預演](examples/interactive.ttl)，輸入 2 按 Enter，選第一項並確認「是」。應出現快速 1 / 2、快速 2 / 2，標題結束後還原。腳本不送出遠端命令。
+2. 分別測試空白、0、101、小數、取消、選第二項、否與 Esc。第一項索引 0 應可用，取消清單回傳 −1。可依 [手冊](docs/TTL_COMMANDS.md) 核對 inputstr 及 result。
+3. 在三種彈窗分別按「停止腳本」，確認視窗消失、後續指令未執行，並可立即重新啟動。再測斷線或 USB 重連，舊答案不可套到新連線。
+4. 用獲准的隔離測試 PDU，只做查詢。觀察至少三輪背景刷新，蜂鳴器、AC 重開和 ON/OFF 按鈕不應明滅。若可安全模擬查詢逾時，核對舊值灰化及失效提示，三個切電鍵都應停用。通訊恢復後確認更新。401 時須修正驗證資訊並手動刷新。
+5. 修改設備 IP 後應清除舊讀值，禁止操作直到重新查詢。切勿用外部 exec 測試內建切電鎖，外部腳本不受其保護。
+
+## 巨集回歸驗收
 
 1. 核對下載檔 SHA-256。使用隔離測試端，先關閉內建 PDU，確定沒有連接生產設備。請先使用 [不切電 TTL 範例](examples/ttl-dry-run.ttl)，不要直接跑切電腳本。
 2. 未連線也可編輯。加入未知指令，確認顯示星號、錯誤行號，按「前往錯誤行」會選取該行且無法執行。復原後另存至含空格的路徑。改一行再按 Ctrl+S，重開比對。測 Big5 中文及 UTF-8，另以其他編輯器改檔，確認一般儲存會擋下覆寫。
@@ -24,8 +32,8 @@
 
 ## 第一輪　不接硬體
 
-1. 從 [v0.0.4](https://github.com/kenshin1215/ConsolePDU-Releases/releases/tag/v0.0.4) 的 Assets 下載 **ConsolePDU.exe** 到可寫入的新資料夾。不要下載 Source code。用 PowerShell 執行 `Get-FileHash .\ConsolePDU.exe`，比對 Release 的 SHA256SUMS.txt。檔案沒有 Windows 發行者簽章。若公司政策攔截，請記錄提示交給 IT，勿關閉防護。
-2. 確認電腦已有 WebView2 Runtime。斷開外網，雙擊 EXE。預期顯示 V0.0.4 Preview 主畫面，沒有安裝精靈或缺 DLL 的訊息。重開五次，再同時開兩個視窗，關掉一個，另一個仍可操作。
+1. 從 [v0.0.5](https://github.com/kenshin1215/ConsolePDU-Releases/releases/tag/v0.0.5) 的 Assets 下載 **ConsolePDU.exe** 到可寫入的新資料夾。不要下載 Source code。用 PowerShell 執行 `Get-FileHash .\ConsolePDU.exe`，比對 Release 的 SHA256SUMS.txt。檔案沒有 Windows 發行者簽章。若公司政策攔截，請記錄提示交給 IT，勿關閉防護。
+2. 確認電腦已有 WebView2 Runtime。斷開外網，雙擊 EXE。預期顯示 V0.0.5 Preview 主畫面，沒有安裝精靈或缺 DLL 的訊息。重開五次，再同時開兩個視窗，關掉一個，另一個仍可操作。
 3. 切換日夜、字色、字級、隱藏 PDU，重新啟動確認設定保留。切換 Setup 80×25、Diag 100×31、Shell 120×40 與自適應。以 100% 和 150% 縮放檢查按鈕是否可達。高度不足可捲動。點相機，確認 Log 資料夾下 Screenshots 有可讀 PNG。
 4. 有外網時手動檢查更新。尚無新正式版時應正常提示。離線查詢失敗不應影響 Console。遇到意外版本請先停止。
 

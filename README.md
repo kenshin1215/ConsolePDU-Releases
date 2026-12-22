@@ -1,12 +1,21 @@
-# ConsolePDU V0.0.4 Preview
+# ConsolePDU V0.0.5 Preview
 
 Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kenshin1215](https://github.com/kenshin1215)
 
-**公開測試版，尚未通過實機驗收。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.4/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
+**公開測試版，尚未通過實機驗收。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.5/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
 
 請將 EXE 存在可寫入的新資料夾。首次測試請先移除非測試用途的串口設備。需要系統已具備 Microsoft Edge WebView2 Runtime，實體 Serial 另需轉接器驅動。執行時無需外網或安裝開發套件。GNU 版本會在 %LOCALAPPDATA%/ConsolePDU/runtime 快取內嵌的 Microsoft WebView2 載入器，每次載入前核對內容。Windows 需要允許寫入使用者資料夾。未使用 Windows Authenticode 簽署。
 
 ## 本版重點
+
+**[TTL 指令手冊](docs/TTL_COMMANDS.md)** · [互動圈數預演](examples/interactive.ttl)
+
+- **TTL 互動彈窗**　inputbox 可用 Enter 送出，yesnobox 回傳是或否，listbox 搭配 strdim 字串陣列選取項目。取消會回傳空字串、0 或 −1。按「停止腳本」則中止執行。
+- **圈數檢查**　str2int 接受帶正負號的十進位整數。空白、小數、科學記號及超出安全範圍的輸入都回傳失敗。使用圈數前仍須檢查上下限。
+- **PDU 顯示**　保留 5 秒輪詢。背景查詢不反覆停用按鈕，插座卡片只更新變動值。查詢失敗保留上次讀值並標示失效，鎖定內建切電操作直到回讀成功。HTTP 401 仍會暫停輪詢。查詢未完成時若按操作鍵會提示稍後再試，不會排隊切電。
+- **文件**　新增 TTL 指令手冊、三個完整範例及互動驗收步驟。
+
+預設 Log 路徑為 Windows「文件」下的 ConsolePDU\Logs。已修改位置時請按側欄「開啟資料夾」查看實際目錄。截圖存於該目錄下的 Screenshots。
 
 [變更清單](CHANGELOG.md) · [內網與 TTL 操作說明](LOCAL-TESTING.md) · [UEFI 範例](examples/uefi-version.ttl)
 
@@ -19,7 +28,7 @@ Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kensh
 
 **請先確認整份腳本和外部程式。** exec 會在本機 Windows 執行，可能直接切換 PDU 電源。每次執行含 exec 的腳本會額外詢問一次，迴圈內不再重複詢問。只有呼叫 Python 的腳本需要自備 Python 環境。
 
-[不切電 TTL 範例](examples/ttl-dry-run.ttl) · [完整相容表與操作方式](LOCAL-TESTING.md)
+[不切電 TTL 範例](examples/ttl-dry-run.ttl) · [完整相容表與操作方式](docs/TTL_COMMANDS.md)
 
 - Log 預設勾選「錄製」。取消後等到「已關閉」再輸入敏感資料，重新勾選會另開新檔。
 - **遠端收藏**　Telnet 或 SSH 連線成功後按星號，保存主機、Port 與帳密。斷線後收藏排在底部，點選重連後回到頂端，按 × 可移除。密碼由目前 Windows 使用者的 DPAPI 保護。Telnet 以明文傳輸，請核對登入提示後再手動送出帳密。

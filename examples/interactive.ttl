@@ -1,0 +1,28 @@
+inputbox '請輸入圈數（1 到 100）' '壓力測試預演' '3'
+str2int rounds inputstr
+if result = 0 goto invalid
+if rounds < 1 goto invalid
+if rounds > 100 goto invalid
+strdim modes 2
+modes[0] = '快速'
+modes[1] = '一般'
+listbox '選擇間隔' '壓力測試預演' modes
+if result = -1 goto done
+mode = result
+yesnobox '只更新畫面，不送指令。開始嗎？' '確認'
+if result = 0 goto done
+for i 1 rounds
+    sprintf2 line '%s %d / %d' modes[mode] i rounds
+    settitle line
+    dispstr line #13#10
+    if mode = 0 then
+        mpause 100
+    else
+        pause 1
+    endif
+next
+:done
+end
+:invalid
+dispstr '未輸入有效圈數，已結束。' #13#10
+end
