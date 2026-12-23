@@ -1,8 +1,15 @@
-# ConsolePDU V0.0.5 ｜ Muse 測試單
+# ConsolePDU V0.0.6 ｜ Muse 測試單
 
 請在 Windows 10 或 11 x64 測試機操作。首次驗證請使用沒有連接生產設備的電腦。啟動時程式會開啟可用 COM 被動監聽，部分轉接器可能改變控制線。若先前有設定 PDU，啟動時可能讀取狀態。
 
-## V0.0.5 優先驗收
+## V0.0.6 優先驗收
+
+1. 連上測試端後關閉側欄錄製，執行 [TTL 寫檔範例](examples/ttl-log.ttl)。點側欄 TTL，核對完整路徑及 BEGIN、END。讓測試端在三秒內輸出文字，核對順序。
+2. 刪除 changedir 行再跑，確認回到文件下的 ConsolePDU\Logs。移除 logclose 測自動關檔，再測中途停止和斷線。以固定檔名重跑，確認 append 為 0 時避免覆蓋，為 1 時附加。
+3. 保留 Linux 提示字元及 ANSI 彩色輸出，切日間、紙白、夜間，核對原有字色與游標。到測試機 BIOS Setup 檢查反白選單。舊版若有自訂顏色，可選「預設」套用本版配色。
+4. Pre-release 不會出現在程式更新提示中。升級前儲存草稿。保留舊版 EXE，測試版請手動下載。
+
+## 互動與 PDU 回歸驗收
 
 1. 先確認下方下載步驟和 SHA-256。開啟測試用 Console，關閉 PDU。載入 [互動圈數預演](examples/interactive.ttl)，輸入 2 按 Enter，選第一項並確認「是」。應出現快速 1 / 2、快速 2 / 2，標題結束後還原。腳本不送出遠端命令。
 2. 分別測試空白、0、101、小數、取消、選第二項、否與 Esc。第一項索引 0 應可用，取消清單回傳 −1。可依 [手冊](docs/TTL_COMMANDS.md) 核對 inputstr 及 result。
@@ -32,8 +39,8 @@
 
 ## 第一輪　不接硬體
 
-1. 從 [v0.0.5](https://github.com/kenshin1215/ConsolePDU-Releases/releases/tag/v0.0.5) 的 Assets 下載 **ConsolePDU.exe** 到可寫入的新資料夾。不要下載 Source code。用 PowerShell 執行 `Get-FileHash .\ConsolePDU.exe`，比對 Release 的 SHA256SUMS.txt。檔案沒有 Windows 發行者簽章。若公司政策攔截，請記錄提示交給 IT，勿關閉防護。
-2. 確認電腦已有 WebView2 Runtime。斷開外網，雙擊 EXE。預期顯示 V0.0.5 Preview 主畫面，沒有安裝精靈或缺 DLL 的訊息。重開五次，再同時開兩個視窗，關掉一個，另一個仍可操作。
+1. 從 [v0.0.6](https://github.com/kenshin1215/ConsolePDU-Releases/releases/tag/v0.0.6) 的 Assets 下載 **ConsolePDU.exe** 到可寫入的新資料夾。不要下載 Source code。用 PowerShell 執行 `Get-FileHash .\ConsolePDU.exe`，比對 Release 的 SHA256SUMS.txt。檔案沒有 Windows 發行者簽章。若公司政策攔截，請記錄提示交給 IT，勿關閉防護。
+2. 確認電腦已有 WebView2 Runtime。斷開外網，雙擊 EXE。預期顯示 V0.0.6 Preview 主畫面，沒有安裝精靈或缺 DLL 的訊息。重開五次，再同時開兩個視窗，關掉一個，另一個仍可操作。
 3. 切換日夜、字色、字級、隱藏 PDU，重新啟動確認設定保留。切換 Setup 80×25、Diag 100×31、Shell 120×40 與自適應。以 100% 和 150% 縮放檢查按鈕是否可達。高度不足可捲動。點相機，確認 Log 資料夾下 Screenshots 有可讀 PNG。
 4. 有外網時手動檢查更新。尚無新正式版時應正常提示。離線查詢失敗不應影響 Console。遇到意外版本請先停止。
 

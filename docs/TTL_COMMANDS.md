@@ -1,4 +1,4 @@
-# ConsolePDU v0.0.5｜TTL 指令手冊
+# ConsolePDU v0.0.6｜TTL 指令手冊
 
 [回首頁](../README.md) · [互動預演腳本](../examples/interactive.ttl) · [驗收步驟](../TESTING.md)
 
@@ -77,9 +77,22 @@
 | 指令 | 語法格式 | 參數說明 | 回傳或變數 | 備註 |
 |---|---|---|---|---|
 | dispstr | `dispstr 值 …` | 字串、ASCII 碼 | — | 僅顯示於終端，不送到設備，不自動記錄 |
-| logwrite | `logwrite 值 …` | 字串、ASCII 碼 | — | 只寫入目前啟用的 Log，不補換行。停錄時略過 |
+| changedir | `changedir 目錄` | 字串或變數 | — | 設定後續 TTL Log 目錄。空字串重設，不改變 exec |
+| logopen | `logopen 檔名 [binary [append [plain [timestamp]]]]` | 除檔名外均為整數旗標，預設 0 | 成功 result=0 | 寫入其後的機台接收資料。開檔失敗會停止並顯示行號。請先 logclose 再開下一檔 |
+| logwrite | `logwrite 值 …` | 字串、ASCII 碼 | — | 不補換行，建議加 #13#10。未開 TTL 檔時沿用側欄錄製，兩者都沒開時不寫檔 |
+| logclose | `logclose` | 無 | — | 刷新並關閉 TTL 檔案，不影響側欄錄製 |
 | settitle | `settitle 文字` | 標題附加內容 | — | 最多 180 個非控制字元。結束或停止後還原 |
 | exec | `exec 命令 [顯示方式 [等待值 [工作目錄]]]` | 命令字串或變數，`'show'` 或 `'hide'`，整數 0 或 1，目錄字串 | `result` | 預設 show、0。等待 1 回傳退出碼，0 回傳啟動結果。無法建立程序為 −1 |
+
+### TTL 獨立檔案
+
+預設為 Windows 文件下的 ConsolePDU\Logs，與側欄自訂錄製位置分開。changedir 接受本機磁碟絕對路徑或相對於預設目錄的子目錄，缺少的目錄在 logopen 時建立。每次執行會重設目錄。若 logopen 使用絕對路徑，則以該路徑為準。側欄錄製可同時開啟。TTL 開檔期間，logwrite 只寫入該檔案。側欄「TTL」保留本視窗最近 20 筆開關檔紀錄。
+
+- binary 非零時保留原始接收位元組。文字模式移除 ANSI，換行統一為 LF。timestamp 非零時在文字行首加本機時間。plain 不另行處理。為相容舊腳本，後續視窗、緩衝區及進階時間參數可解析但不套用。
+- append 非零會附加到指定檔案。與 [Tera Term logopen](https://teratermproject.github.io/manual/5/en/macro/command/logopen.html) 的覆寫行為不同，append 為 0 若遇同名檔會新建 _001、_002 等檔案，不覆蓋既有資料。可用 .log、.txt、.csv、.bin、.dat 或無副檔名。拒絕 ..、UNC 及裝置路徑。
+- 自動關檔涵蓋 end、執行到底、錯誤、停止、USB 重連、斷線及正常關窗。logclose 不會等候尚未抵達的回顯，請用 wait 等到所需訊息後再關檔。腳本可獨立錄製敏感資料，執行前請確認內容。exec 的 stdout / stderr 擷取仍依側欄錄製設定。
+
+### 側欄 Log 與外部程式
 
 預設 Log 位於 Windows「文件」下的 `ConsolePDU\Logs`。更改過位置時以側欄為準，按「開啟資料夾」可查閱。截圖在其中的 `Screenshots`。
 
@@ -96,9 +109,6 @@
 |---|---|---|---|---|
 | restoresetup | `restoresetup 設定檔` | 設定檔路徑 | — | 不載入 Tera Term 設定 |
 | logautoclosemode | `logautoclosemode 模式` | 自動關閉選項 | — | 依 ConsolePDU 錄製流程 |
-| changedir | `changedir 路徑` | 目錄 | — | 不切換目錄，請指定 exec 第四參數 |
-| logopen | `logopen 檔名 …` | 路徑與旗標 | — | 不開檔，先用側欄啟用錄製 |
-| logclose | `logclose` | 無 | — | 不停錄，請用側欄停止 |
 | messagebox | `messagebox 訊息 標題` | 訊息與標題 | — | 不顯示、不暫停。需確認請改用 yesnobox |
 
 ## 7. 可直接執行的範例
@@ -185,6 +195,24 @@ settitle line
 dispstr line #13#10
 logwrite line #13#10
 return
+~~~
+
+### 獨立 Log 寫檔
+
+[下載範例](../examples/ttl-log.ttl)。執行後在預設目錄下的 TTL 子資料夾查看 BEGIN、END 和三秒內接收的資料。範例不傳送命令。
+
+~~~ttl
+; Local file only. No console commands or external applications.
+; Remove changedir to save directly under Documents\ConsolePDU\Logs.
+changedir 'TTL'
+getdate stamp '%Y%m%d_%H%M%S'
+sprintf2 filename 'Check_%s.log' stamp
+logopen filename 0 0
+logwrite 'BEGIN' #13#10
+pause 3
+logwrite 'END' #13#10
+logclose
+end
 ~~~
 
 ## 8. 與原廠的差異及限制

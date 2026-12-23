@@ -1,4 +1,4 @@
-# ConsolePDU V0.0.5 內網測試版
+# ConsolePDU V0.0.6 內網測試版
 
 單獨攜帶 ConsolePDU.exe 即可。Windows 10/11 x64 需已有 WebView2 Runtime。範例和文件可選。建議到設定取消「啟動時自動檢查更新」。內建功能不需要外網、AI、Python 或 Tera Term。外部命令的相依環境需另備。
 
@@ -22,7 +22,7 @@ Telnet 和 SSH 建立連線後亮綠燈。等待命令輸入時即使長時間�
 - **TTL 互動彈窗**　inputbox 可用 Enter 送出，yesnobox 回傳是或否，listbox 搭配 strdim 字串陣列選取項目。取消會回傳空字串、0 或 −1。按「停止腳本」則中止執行。
 - **圈數檢查**　str2int 接受帶正負號的十進位整數。空白、小數、科學記號及超出安全範圍的輸入都回傳失敗。使用圈數前仍須檢查上下限。
 - **PDU 顯示**　保留 5 秒輪詢。背景查詢不反覆停用按鈕，插座卡片只更新變動值。查詢失敗保留上次讀值並標示失效，鎖定內建切電操作直到回讀成功。HTTP 401 仍會暫停輪詢。查詢未完成時若按操作鍵會提示稍後再試，不會排隊切電。
-- **文件**　新增 TTL 指令手冊、三個完整範例及互動驗收步驟。
+- **文件**　新增 TTL 指令手冊、四個完整範例及互動驗收步驟。
 
 1. 按下「巨集 TTL」，直接輸入或選取 .ttl。可以離線編輯。支援 UTF-8 和 Big5，開啟後若有亂碼，請在修改前切換編碼。星號表示尚未儲存。語法檢查會標示錯誤行，按「前往錯誤行」可選取該行。
 2. 「儲存」或 Ctrl+S 寫回目前檔案。尚未選檔時會詢問位置。「另存 .ttl」或 Ctrl+Shift+S 可以保留原檔。Big5 無法表示的字元會阻止存檔，可另存為 UTF-8。一般儲存會檢查原檔是否遭修改。關閉編輯器仍會保留草稿，退出程式會丟失未儲存的內容。
@@ -56,12 +56,16 @@ endif
 | 運算 | 字串與整數賦值、括號、+ - * / %、比較 = <> != > < >= <=、and or xor not。整數運算以 JavaScript 安全整數範圍為限 |
 | 字串 | strcopy 從第 1 個字元起算、strconcat、strsplit 單字元分隔至 groupmatchstr1–9、int2str、str2int、sprintf2 常用 %s %d %i %u %o %x %X %c %% 與固定寬度補零 |
 | 時間 | getdate、gettime 使用本機時間，預設 YYYY-MM-DD、HH:MM:SS。支援 %Y %y %m %d %H %M %S %I %p %w %j %% |
-| 終端 | send、sendln、wait、timeout、mtimeout、pause、mpause、flushrecv、dispstr、logwrite、settitle。#13 為 CR，#10 為 LF，#16 為 Ctrl+P。settitle 在執行結束後還原。logwrite 僅寫入已開啟的 Log |
-| 提示後略過 | restoresetup、logautoclosemode、changedir、logopen、logclose、messagebox。這些指令不會切換目錄、控制 Log 或暫停等待使用者回覆 |
+| 終端 | send、sendln、wait、timeout、mtimeout、pause、mpause、flushrecv、dispstr、logwrite、settitle。#13 為 CR，#10 為 LF，#16 為 Ctrl+P。settitle 在執行結束後還原。支援 changedir、logopen、logwrite、logclose |
+| 提示後略過 | restoresetup、logautoclosemode、messagebox。這些指令不會切換目錄、控制 Log 或暫停等待使用者回覆 |
 
 支援分號行尾註解及 /* … */。wait 只看執行後的新資料，timeout 與 mtimeout 合計為 0 時持續等待，逾時後若下一條為 if 可處理 result = 0，否則停止。檔案上限 256 KiB，每次最多 100 萬步、128 層副程式呼叫。未實作完整 Tera Term，例如 connect、include、waitregex、檔案指令及完整 printf / 時區語法。檢查通過仍可能有執行期錯誤。
 
 ## Log
+
+預設為 Windows 文件下的 ConsolePDU\Logs，與側欄自訂錄製位置分開。changedir 接受本機磁碟絕對路徑或相對於預設目錄的子目錄，缺少的目錄在 logopen 時建立。每次執行會重設目錄。若 logopen 使用絕對路徑，則以該路徑為準。側欄錄製可同時開啟。TTL 開檔期間，logwrite 只寫入該檔案。側欄「TTL」保留本視窗最近 20 筆開關檔紀錄。
+
+[TTL 寫檔範例](examples/ttl-log.ttl)。下方的停錄說明僅適用於側欄錄製。
 
 預設 Log 路徑為 Windows「文件」下的 ConsolePDU\Logs，截圖位於其中的 Screenshots。自訂位置請按側欄「開啟資料夾」查看。
 

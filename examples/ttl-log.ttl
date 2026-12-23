@@ -1,0 +1,11 @@
+; Local file only. No console commands or external applications.
+; Remove changedir to save directly under Documents\ConsolePDU\Logs.
+changedir 'TTL'
+getdate stamp '%Y%m%d_%H%M%S'
+sprintf2 filename 'Check_%s.log' stamp
+logopen filename 0 0
+logwrite 'BEGIN' #13#10
+pause 3
+logwrite 'END' #13#10
+logclose
+end

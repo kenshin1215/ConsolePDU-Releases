@@ -1,19 +1,25 @@
-# ConsolePDU V0.0.5 Preview
+# ConsolePDU V0.0.6 Preview
 
 Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kenshin1215](https://github.com/kenshin1215)
 
-**公開測試版，尚未通過實機驗收。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.5/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
+**公開測試版，尚未通過實機驗收。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.6/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
 
 請將 EXE 存在可寫入的新資料夾。首次測試請先移除非測試用途的串口設備。需要系統已具備 Microsoft Edge WebView2 Runtime，實體 Serial 另需轉接器驅動。執行時無需外網或安裝開發套件。GNU 版本會在 %LOCALAPPDATA%/ConsolePDU/runtime 快取內嵌的 Microsoft WebView2 載入器，每次載入前核對內容。Windows 需要允許寫入使用者資料夾。未使用 Windows Authenticode 簽署。
 
 ## 本版重點
+
+- **TTL 獨立錄製**　changedir、logopen、logwrite 和 logclose 現在會操作本機檔案。即使側欄停錄，logopen 仍會記錄之後的機台回顯及 logwrite。腳本結束、停止、斷線或關窗時關閉檔案。開關檔提示完整路徑，點側欄「TTL」可查看紀錄並開啟所在資料夾。
+- **日間配色**　外框與側欄採淺色，預設終端採深藍灰與淺字。調色盤的「紙白」同步更新前景、背景、游標、選取色與 ANSI 16 色。舊版自訂配色會保留，若對比不足則自動調整顯示字色。
+- **更新機制**　補充正式版更新說明。此版仍需手動下載，不會由舊版自動推送。
+
+[TTL 寫檔範例](examples/ttl-log.ttl) · 預設為 Windows 文件下的 ConsolePDU\Logs，與側欄自訂錄製位置分開。changedir 接受本機磁碟絕對路徑或相對於預設目錄的子目錄，缺少的目錄在 logopen 時建立。每次執行會重設目錄。若 logopen 使用絕對路徑，則以該路徑為準。側欄錄製可同時開啟。TTL 開檔期間，logwrite 只寫入該檔案。側欄「TTL」保留本視窗最近 20 筆開關檔紀錄。
 
 **[TTL 指令手冊](docs/TTL_COMMANDS.md)** · [互動圈數預演](examples/interactive.ttl)
 
 - **TTL 互動彈窗**　inputbox 可用 Enter 送出，yesnobox 回傳是或否，listbox 搭配 strdim 字串陣列選取項目。取消會回傳空字串、0 或 −1。按「停止腳本」則中止執行。
 - **圈數檢查**　str2int 接受帶正負號的十進位整數。空白、小數、科學記號及超出安全範圍的輸入都回傳失敗。使用圈數前仍須檢查上下限。
 - **PDU 顯示**　保留 5 秒輪詢。背景查詢不反覆停用按鈕，插座卡片只更新變動值。查詢失敗保留上次讀值並標示失效，鎖定內建切電操作直到回讀成功。HTTP 401 仍會暫停輪詢。查詢未完成時若按操作鍵會提示稍後再試，不會排隊切電。
-- **文件**　新增 TTL 指令手冊、三個完整範例及互動驗收步驟。
+- **文件**　新增 TTL 指令手冊、四個完整範例及互動驗收步驟。
 
 預設 Log 路徑為 Windows「文件」下的 ConsolePDU\Logs。已修改位置時請按側欄「開啟資料夾」查看實際目錄。截圖存於該目錄下的 Screenshots。
 
@@ -24,7 +30,7 @@ Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kensh
 - **TTL 編輯器**　直接修改腳本、即時檢查語法、跳到錯誤行。星號標示未儲存的變更。可用 Ctrl+S 儲存或 Ctrl+Shift+S 另存，執行時採用最新編輯內容。
 - **壓力測試流程**　新增 do / loop、while / endwhile、多行 if / else / endif、call / return、整數運算、時間與字串處理。支援單個等號比較、行尾註解和 #13、#10。
 - **本機外部程式**　exec 可指定命令、show 或 hide、等待旗標與工作目錄。等待後可用 result 檢查退出碼。可選擇將 stdout 和 stderr 寫入 Log。
-- **畫面與紀錄**　支援 dispstr、logwrite、settitle。對 changedir、logopen 等六種相容指令，執行前會列出並略過。Log 由側欄設定控制。
+- **畫面與紀錄**　支援 dispstr、logwrite、settitle。僅 restoresetup、logautoclosemode、messagebox 提示後略過。
 
 **請先確認整份腳本和外部程式。** exec 會在本機 Windows 執行，可能直接切換 PDU 電源。每次執行含 exec 的腳本會額外詢問一次，迴圈內不再重複詢問。只有呼叫 Python 的腳本需要自備 Python 環境。
 
@@ -85,7 +91,11 @@ NETIO 與 DLI 可選 HTTPS，使用 Windows 信任鏈，憑證須符合 IP。HTT
 
 ## 更新
 
-啟動時預設向 GitHub 查詢新正式版，可在設定關閉。離線可使用本機功能。先中斷 Console 並關閉其他視窗，確認更新後才下載。程式會驗證簽章、檔名與版本，執行新版啟動自測，再保留舊版 .bak 並替換 EXE。完成後重新開啟。若需回退，關閉所有視窗，將新檔另存後把備份改回 ConsolePDU.exe。測試版請手動下載。首次跨版本升級尚待驗證。
+「檢查更新」會透過 HTTPS 查詢 [GitHub Releases](https://github.com/kenshin1215/ConsolePDU-Releases/releases) 最近 30 筆資料。啟動時預設也會檢查，可在設定關閉。只選比目前版本新的最高正式版 vX.Y.Z，略過草稿和 Pre-release。無須 Git。無外網時可以繼續使用本機功能。
+
+請先儲存未存檔的腳本、中斷 Console、等待 PDU 操作結束，並關閉其他視窗。確認後程式會下載 ConsolePDU.exe 和 .sig，在原 EXE 同目錄寫入暫存檔，核對簽章、檔名及版本，再執行新版啟動自測。通過後將原檔備份為 ConsolePDU.舊版號.bak，再將新檔改成原檔名。目錄需可寫，備份已存在時會停止替換。更新成功後仍需自行關閉舊視窗並重開程式。
+
+更新器不替換 AppData 的 config.json、Log、截圖或已儲存的 TTL。尚未儲存的草稿在退出時會丟失。新檔更名失敗會嘗試還原備份。若要手動回退，先關閉所有視窗，另存新檔並把備份改回原 EXE 檔名。正式 Release 的跨版本下載替換流程仍待實測。
 
 原始碼暫不公開。第三方元件見 [授權聲明](THIRD_PARTY_NOTICES.txt)。
 
