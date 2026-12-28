@@ -1,20 +1,21 @@
-# ConsolePDU V0.7 · Windows 10/11 x64
+# ConsolePDU V0.8 · Windows 10/11 x64
 
-作者 [@kenshin1215](https://github.com/kenshin1215) · 公開測試版（內部版號 `0.7.0`）
+作者 [@kenshin1215](https://github.com/kenshin1215) · 公開測試版（內部版號 `0.8.0`）
 
-**[下載 ConsolePDU.exe](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.7.0/ConsolePDU.exe)** · [TTL 寫檔範例](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.7.0/examples/ttl-log.ttl) · [指令手冊](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.7.0/docs/TTL_COMMANDS.md) · [驗收步驟](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.7.0/TESTING.md)
+**[下載 ConsolePDU.exe](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.8.0/ConsolePDU.exe)** · [TTL 寫檔範例](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.8.0/examples/ttl-log.ttl) · [指令手冊](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.8.0/docs/TTL_COMMANDS.md) · [驗收步驟](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v0.8.0/TESTING.md)
 
-## 自 V0.0.6 以來的變更
+## 自 V0.7 以來的變更
 
-- **終端機回捲與捲軸修正**　隱藏 xterm v6 假原生捲軸，讓真正的捲軸恆亮置頂並可直接拖曳；開啟 `scrollOnEraseInDisplay`，BIOS／開機過程送出清畫面控制碼（`ESC[2J]`）前的輸出會保留在回捲緩衝區，並補齊日／夜模式的清晰滑塊配色。
-- **全新專屬圖示**　重新設計深海軍藍 `>_`＋電源符號圖示，補齊多解析度 PNG 與 ICO 並在啟動時掛載視窗圖示，修正執行後工作列顯示預設白框的問題。
-- **自動更新選項**　設定新增三段式「更新模式」（自動檢查並詢問／自動下載並安裝／關閉）與「接收預覽版（Preview）」開關；更新安裝完成後可一鍵重新啟動，程式啟動時自動清理舊版 `.bak` 備份。
+- **左上角品牌圖示**　將專屬深海軍藍 `>_`＋電源符號圖示融入主畫面左上角標題列，取代原本純文字 `›_`，與工作列圖示風格一致。
+- **自動更新端對端驗證版**　供已安裝 **V0.7** 的使用者實測完整自動更新流程（從 GitHub Releases 下載 → minisign 驗章 → `--self-test` → 替換 EXE → 一鍵重啟）。
 
-## 測試與限制
+## 測試方式（從 V0.7 實測自動更新）
 
-- 48 項 Rust 測試、獨立成品簽章驗證（`signed_artifact`）、JS 單元測試、12 種視窗尺寸版面測試與 `--self-test` 啟動自測全數通過。
-- 需 Windows WebView2 Runtime，尚未取得 Windows Authenticode 發行者簽章。建議將更新模式設為「自動下載並安裝」並勾選「接收預覽版」，待下一測試版發布時實測端對端自動升級流程。
+1. 開啟 **V0.7** 的 `ConsolePDU.exe`，點右上角設定圖示。
+2. 勾選 **「接收預覽版（Preview）」**，並將更新模式設為 **「自動下載並安裝」**（或直接按 **「檢查更新」**）。
+3. 重新開啟（或點檢查更新）後，應會自動偵測到 **`v0.8`**、完成下載驗章與替換，並詢問是否立即重啟。
+4. 重啟後確認視窗標題變為 **`ConsolePDU V0.8`** 且左上角出現新品牌圖示，即代表自動更新全流程驗證通過。
 
 EXE SHA-256
 
-    20A4E99A5564427B34E031A5CDEF76EC90070FCA575DEAB773F79CF165914819
+    928728033C53AFB576BD7D5D321C18BA3E1325AE77D5666375E5354378CF4524
