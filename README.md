@@ -1,14 +1,14 @@
-# ConsolePDU V0.8
+# ConsolePDU V0.9
 
 Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kenshin1215](https://github.com/kenshin1215)
 
-**公開測試版（內部版號 0.8.0）。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.8.0/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
+**公開測試版（內部版號 0.9.0）。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.9.0/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
 
 請將 EXE 存在可寫入的新資料夾。首次測試請先移除非測試用途的串口設備。需要系統已具備 Microsoft Edge WebView2 Runtime，實體 Serial 另需轉接器驅動。執行時無需外網或安裝開發套件。GNU 版本會在 %LOCALAPPDATA%/ConsolePDU/runtime 快取內嵌的 Microsoft WebView2 載入器，每次載入前核對內容。Windows 需要允許寫入使用者資料夾。未使用 Windows Authenticode 簽署。
 
 ## 本版重點
 
-- **左上角品牌圖示**　將專屬 `>_`＋電源符號圖示融入介面左上角標題列，與工作列圖示視覺統一，同時供 `V0.7 → V0.8` 自動更新實測辨識。
+- **全新眨眼電源圖示與視覺配色統一**　換上拉絲鈦金屬＋燻黑玻璃「青藍 `>` 眨眼＋翡翠綠電源 `⏻`」專屬表情圖示，移除標題列冗餘文字並將整體介面深淺色系對齊鈦黑／冰川青藍／開機翡翠綠風格。
 - **終端機回捲與捲軸修正**　隱藏 xterm v6 假原生捲軸，讓真正的捲軸恆亮置頂並可直接拖曳；開啟 `scrollOnEraseInDisplay`，清畫面控制碼（`ESC[2J]`）前的開機與 BIOS 輸出會保留在回捲緩衝區，並為日／夜模式補上清晰滑塊配色。
 - **全新專屬圖示**　重新設計深海軍藍 `>_`＋電源符號圖示，補齊多解析度 PNG 與 ICO，修正執行後工作列顯示預設空白視窗圖示的問題。
 - **自動更新選項**　設定新增三段式「更新模式」（自動檢查並詢問／自動下載並安裝／關閉）與「接收預覽版（Preview）」開關；更新完成後可一鍵重啟，啟動時自動清理舊版 `.bak` 備份。
