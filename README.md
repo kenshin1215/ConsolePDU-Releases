@@ -1,13 +1,16 @@
-# ConsolePDU V0.0.6 Preview
+# ConsolePDU V0.7
 
 Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kenshin1215](https://github.com/kenshin1215)
 
-**公開測試版，尚未通過實機驗收。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.0.6/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
+**公開測試版（內部版號 0.7.0）。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v0.7.0/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
 
 請將 EXE 存在可寫入的新資料夾。首次測試請先移除非測試用途的串口設備。需要系統已具備 Microsoft Edge WebView2 Runtime，實體 Serial 另需轉接器驅動。執行時無需外網或安裝開發套件。GNU 版本會在 %LOCALAPPDATA%/ConsolePDU/runtime 快取內嵌的 Microsoft WebView2 載入器，每次載入前核對內容。Windows 需要允許寫入使用者資料夾。未使用 Windows Authenticode 簽署。
 
 ## 本版重點
 
+- **終端機回捲與捲軸修正**　隱藏 xterm v6 假原生捲軸，讓真正的捲軸恆亮置頂並可直接拖曳；開啟 `scrollOnEraseInDisplay`，清畫面控制碼（`ESC[2J]`）前的開機與 BIOS 輸出會保留在回捲緩衝區，並為日／夜模式補上清晰滑塊配色。
+- **全新專屬圖示**　重新設計深海軍藍 `>_`＋電源符號圖示，補齊多解析度 PNG 與 ICO，修正執行後工作列顯示預設空白視窗圖示的問題。
+- **自動更新選項**　設定新增三段式「更新模式」（自動檢查並詢問／自動下載並安裝／關閉）與「接收預覽版（Preview）」開關；更新完成後可一鍵重啟，啟動時自動清理舊版 `.bak` 備份。
 - **TTL 獨立錄製**　changedir、logopen、logwrite 和 logclose 現在會操作本機檔案。即使側欄停錄，logopen 仍會記錄之後的機台回顯及 logwrite。腳本結束、停止、斷線或關窗時關閉檔案。開關檔提示完整路徑，點側欄「TTL」可查看紀錄並開啟所在資料夾。
 - **日間配色**　外框與側欄採淺色，預設終端採深藍灰與淺字。調色盤的「紙白」同步更新前景、背景、游標、選取色與 ANSI 16 色。舊版自訂配色會保留，若對比不足則自動調整顯示字色。
 - **更新機制**　補充正式版更新說明。此版仍需手動下載，不會由舊版自動推送。
@@ -74,7 +77,7 @@ Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kensh
 - Ctrl+C 選取時複製，未選取送中斷。右鍵或 Ctrl+V 逐行貼上，Ctrl+F 搜尋。小視窗用左上角按鈕開關設定，字級與貼上間隔可在側欄底部調整。Backspace 預設自動：SSH 送 DEL（0x7F），Serial 與 Telnet 送 BS（0x08），可在終端設定固定。
 - 預設輸出到使用者文件下 ConsolePDU/Logs。改完 Log 選項後按「新開 Log」或重新連線。紀錄接收內容，包含設備回顯，分享前請檢查敏感資料。
 - %APPDATA%/com.consolepdu.desktop/config.json 保存最後設定，遠端收藏、SSH 和 PDU 的密碼以目前使用者 DPAPI 加密。多開時共用設定，最後一次修改為下次啟動值。複製到其他帳號的密碼無法解密時會清空該欄並提示；設定檔損毀時會改名為 config.corrupt-時間.json 保留，再以預設值啟動。
-- PDU 每 5 秒讀取供電。先核對設備與藍框 Port，切電及 AC 重開會要求確認。IP9258 先按「讀取蜂鳴器」才能改變排插聲音設定。HTTP 401 會暫停輪詢，請按「診斷」查看結果。蜂鳴器依賴韌體的 HTML 欄位，無法辨識時停止送出。若顯示待確認，請稍候再查詢，請勿連續操作。
+- PDU 每 5 秒讀取供電。先核對設備與藍框 Port，切電及 AC 重開會要求確認。IP9258 先按「讀取蜂鳴器」才能改變排插聲音設定。HTTP 401 會暫停輪詢，請按「診斷」查看結果。蜂鳴器依賴韌體的 HTML 欄位，無法辨識時停止送出。若顯示待確認，請稍候再查詢，請勿連續操作。新增型號可從 src-tauri/src/pdu.rs 的 PduDriver 和 driver 工廠開始，另更新型號選單及埠數。
 
 ## PDU 相容性
 
@@ -99,3 +102,29 @@ NETIO 與 DLI 可選 HTTPS，使用 Windows 信任鏈，憑證須符合 IP。HTT
 
 原始碼暫不公開。第三方元件見 [授權聲明](THIRD_PARTY_NOTICES.txt)。
 
+## 編譯
+
+本機 PowerShell 進入專案，執行 .\build.ps1，會套用本機工具鏈並將 EXE 複製至 portable。請先關閉正在使用的舊 EXE。
+
+其他開發機準備 Node.js 22.12+、pnpm、Rust stable x64 MSVC、C++ Build Tools 與 Windows SDK。另一選項為 Rust stable-x86_64-pc-windows-gnu 搭配 WinLibs x64 UCRT 並將 mingw64/bin 加入 PATH。首次下載依賴需要網路。
+
+```powershell
+cargo install tauri-cli --version 2.13.1 --locked
+pnpm install --frozen-lockfile
+cargo tauri build
+```
+
+成品 src-tauri/target/release/ConsolePDU.exe。Tauri 不建立安裝程式。GNU 產物目錄可能同時含建置套件自動複製的 WebView2Loader.dll，發行時只帶 EXE。
+
+## 驗證
+
+```powershell
+node --test tests/*.test.js
+cargo test --manifest-path src-tauri/Cargo.toml --release
+pnpm exec vite build --mode layout --outDir layout-dist
+node tests/layout.mjs
+```
+
+以 portable/ConsolePDU.exe --self-test 可測試 WebView2 初始化、IPC、xterm、PDU 選單與初始鎖定。測試不開啟 COM、不讀取個人設定、不接觸 PDU，成功結束碼為 0，逾時為 5，截圖失敗為 6，啟動回傳錯誤為 7。
+
+包含 Python 實測的開發測試需要 python 指令。版面測試使用 Windows Edge 無頭模式與獨立暫存設定。測試 CSS 視窗大小，未實測所有實體螢幕與 DPI 組合。實機驗收時請先使用空載 PDU Port，核對供電狀態、蜂鳴器及網路設定。SSH PTY、USB 重插、不同 IP9258 韌體仍需目標硬體驗證。
