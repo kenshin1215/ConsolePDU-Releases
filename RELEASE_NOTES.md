@@ -1,16 +1,20 @@
-# ConsolePDU V1.1 · Windows 10/11 x64 正式版
+# ConsolePDU V1.2 · 圓角卡片介面、PDU 插座命名與中斷並更新 · Windows x64 正式版
 
-作者 [@kenshin1215](https://github.com/kenshin1215) · 正式發行版（內部版號 `1.1.0`）
+作者 [@kenshin1215](https://github.com/kenshin1215) · 正式發行版（內部版號 `1.2.0`）
 
-**[下載 ConsolePDU.exe](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v1.1.0/ConsolePDU.exe)** · [TTL 寫檔範例](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.1.0/examples/ttl-log.ttl) · [指令手冊](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.1.0/docs/TTL_COMMANDS.md) · [驗收步驟](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.1.0/TESTING.md)
+**[下載 ConsolePDU.exe](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v1.2.0/ConsolePDU.exe)** · [TTL 寫檔範例](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.2.0/examples/ttl-log.ttl) · [指令手冊](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.2.0/docs/TTL_COMMANDS.md) · [驗收步驟](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.2.0/TESTING.md)
 
-> **舊版使用者可直接升級**：開啟 V1.0（或更早版本）後，透過啟動自動更新或設定內的「檢查更新」即可驗證簽章並一鍵升級至 **V1.1**。
+> **舊版使用者可直接升級**：開啟 V1.1（或更早版本）後，中斷連線並在設定點擊「檢查更新」（或重新開啟程式自動更新）即可驗證簽章並一鍵升級至 **V1.2**。
 
-## 自 V1.0 以來的變更
+## 自 V1.1 以來的變更
 
-- **柔和護眼淺色模式**　去死白改為暖霧灰面板（`#f4f6f9`／`#e8ecf1`）＋微暖米白終端（`#f4f5f2`），降低「巨集鎖定／停止／送出」飽和度與邊框對比，長時間看開機 Log 更舒適；舊版已存的紙白設定會自動套用新柔色。
-- **巨集期間 PDU 燈號即時更新**　修正執行 `pdu_cycle` 復電後側欄仍停在 `OFF` 的顯示問題；巨集運行期間保留唯讀 5 秒輪詢（與巨集指令互斥），設備復電後 Port 燈號自動跳回綠燈 `ON`，同時維持整個 PDU 面板鎖定不誤觸。
-- **版面精簡**　側欄三區標題統一為 **`Console`**／**`PDU`**／**`Log`**；底部快捷列移除 `F4`、`Ctrl+C`、`Enter`、`Ctrl 一次`，保留最常用的 **`DEL`、`ESC`、`F2`、`F10`**、完整鍵盤面板與 **`Ctrl 直送`**。
+- **圓角卡片化與雙模式柔化配色**　左側 `Console`／`PDU`／`Log` 改為三張獨立浮起圓角卡片，終端機加上 12px 圓角內嵌框；淺色升級為「霧藍晨光（Nordic Mist）」、深色升級為「柔霧炭灰（Soft Nord Dim）」，並自動遷移舊版純黑終端設定。
+- **標題圖示一體化**　側欄三區標題圖示統一為圓角方框家族（Console `[>_]`、PDU `[⏻]`、Log `[≡]`），與左上角品牌圖示風格一致。
+- **PDU 插座自訂機台名稱**　新增「命名插座」按鈕（亦可在任一 Port 格子按右鍵命名），依 PDU IP 自動記憶；Port 格子、已選狀態列以及斷電／AC 重開確認視窗皆會直接顯示機台名稱，避免切錯電源。
+- **PDU 面板精簡**　將較少使用的「讀取蜂鳴器／靜音」移入 PDU 標題旁的「進階」視窗（與本機診斷整合），並將標籤簡化為固定「靜音」核取方塊。
+- **底部複製鍵與精簡快捷列**　移除底部 `DEL`、`ESC`、`F2`、`F10`（仍可由鍵盤圖示開啟完整按鍵表），將帶文字的「複製」鍵移至 `Ctrl 直送` 旁，反白選取文字時自動亮起提示且點擊不遺失選取。
+- **巨集進度即時顯示**　巨集執行中按鈕改顯示 `停止 · L行號 · 秒數s`，一眼掌握執行位置與耗時。
+- **連線中「中斷並更新」**　連線中偵測到新版本時，設定視窗顯示 `可更新至 vX.Y（目前連線中）` 並提供「中斷並更新」按鈕，先經使用者二次確認後才停止巨集、中斷連線並自動更新。
 
 ## 驗證
 
@@ -18,4 +22,4 @@
 
 EXE SHA-256
 
-    D1EEBFBAB55AC07CEED87AD5B6F4FFC3D6761BF8D8DDF69FF81675D62F4B24DE
+    F4C239754EADFA7383ABEEA3401CCB50D6151CD3AF9B7F8A08FDC24EB8A9C8DC
