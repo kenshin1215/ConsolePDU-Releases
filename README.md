@@ -1,13 +1,14 @@
-# ConsolePDU V1.3
+# ConsolePDU V1.4
 
 Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kenshin1215](https://github.com/kenshin1215)
 
-**正式版 V1.3（內部版號 1.3.0）。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v1.3.0/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
+**正式版 V1.4（內部版號 1.4.0）。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v1.4.0/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
 
 請將 EXE 存在可寫入的新資料夾。首次測試請先移除非測試用途的串口設備。需要系統已具備 Microsoft Edge WebView2 Runtime，實體 Serial 另需轉接器驅動。執行時無需外網或安裝開發套件。GNU 版本會在 %LOCALAPPDATA%/ConsolePDU/runtime 快取內嵌的 Microsoft WebView2 載入器，每次載入前核對內容。Windows 需要允許寫入使用者資料夾。未使用 Windows Authenticode 簽署。
 
 ## 本版重點
 
+- **動態品牌狀態圖示、三分頁設定與 QA 操作防呆升級**　左上角 38px 品牌圖示升級為即時動態雙眼狀態燈（左眼 `>_` 反映 Console、右眼 `⏻` 反映 PDU，懸停顯示完整兩行狀態）搭配單行無框狀態字；設定視窗重整為「一般／終端機／更新與診斷」三分頁卡片（支援鍵盤方向鍵切換）；多孔 PDU 選取列固定顯示 `ON`/`OFF` 且點擊自動捲回該孔；「自訂行列」按 `Esc` 正確還原；淺色電源鍵文字對比度拉高至 6:1 以上，並全面優化圖示語意（`ScanSearch`／`Settings`／`FileCode`／`✈`）與次要按鈕無框化。
 - **極簡側欄與工具列收納**　頂部「偵測裝置」統一為純圖示按鈕（懸停提示說明）；`Console` 卡片移除冗餘圖示與列數（`↻` 掃描 COM 僅 Serial 顯示、Telnet 選填帳密預設收合點 `🔑` 展開、「顯示 PDU 面板」與「送 Enter 探測」收進終端設定）；`PDU` 卡片改為 **`AC Cycle`**／**`Power ON`**／**`Power OFF`** 搭配小巧 `✎ 命名`（斷電等待秒數收進「進階」）；`Log` 路徑設定收進終端設定，主畫面更專注俐落。
 - **圓角卡片化與霧藍／柔霧炭灰護眼配色**　左側 `Console`／`PDU`／`Log` 改為三張獨立浮起圓角卡片、終端機加 12px 圓角內嵌框；淺色採霧藍晨光（Nordic Mist）、深色採柔霧炭灰（Soft Nord Dim），並將三區標題圖示統一為圓角方框家族（`[>_]`／`[⏻]`／`[≡]`）。
 - **PDU 插座自訂名稱與進階收納**　可點「命名插座」或在 Port 格子按右鍵設定機台別名（依 PDU IP 自動記憶），Port 格子與斷電／AC 重開確認視窗同步顯示機台名稱；「讀取蜂鳴器／靜音」收進 PDU「進階」視窗，主畫面更精簡。
