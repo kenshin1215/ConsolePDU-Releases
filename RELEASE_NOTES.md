@@ -1,17 +1,17 @@
-# ConsolePDU V1.3 · 側欄與工具列全面極簡化 · Windows x64 正式版
+# ConsolePDU V1.4 · 動態雙狀態品牌圖示、三分頁設定與 QA 操作精修 · Windows x64 正式版
 
-作者 [@kenshin1215](https://github.com/kenshin1215) · 正式發行版（內部版號 `1.3.0`）
+作者 [@kenshin1215](https://github.com/kenshin1215) · 正式發行版（內部版號 `1.4.0`）
 
-**[下載 ConsolePDU.exe](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v1.3.0/ConsolePDU.exe)** · [TTL 寫檔範例](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.3.0/examples/ttl-log.ttl) · [指令手冊](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.3.0/docs/TTL_COMMANDS.md) · [驗收步驟](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.3.0/TESTING.md)
+**[下載 ConsolePDU.exe](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v1.4.0/ConsolePDU.exe)** · [TTL 寫檔範例](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.4.0/examples/ttl-log.ttl) · [指令手冊](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.4.0/docs/TTL_COMMANDS.md) · [驗收步驟](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.4.0/TESTING.md)
 
-> **舊版使用者可直接升級**：開啟 V1.2 後，於設定點擊「檢查更新」（若連線中可直接按「**中斷並更新**」確認後自動升級）即可驗證簽章並一鍵更新至 **V1.3**。
+> **舊版使用者可直接升級**：開啟 V1.2／V1.3 後，於設定點擊「檢查更新」（若連線中可直接按「**中斷並更新**」確認後自動升級）即可驗證簽章並一鍵更新至 **V1.4**。
 
-## 自 V1.2 以來的變更
+## 自 V1.3 以來的變更
 
-- **Console 卡片極簡化**　移除「連線」按鈕多餘插頭圖示並修正 Telnet 帳密列對齊；「掃描 COM」縮成小 `↻` 鈕且僅在 Serial 模式顯示；Telnet 選填帳密預設收合（點 `🔑` 展開，SSH 維持直接顯示）；「顯示 PDU 面板」（預設開啟）與「掃描 COM 時送 Enter 探測」收進終端設定。
-- **PDU 卡片重整**　「`已選 Port` ＋ 小巧 `✎ 命名`」整合於同一排；電源操作列精簡為等寬 **`AC Cycle`**／**`Power ON`**／**`Power OFF`**；手動 AC Cycle 斷電等待秒數與蜂鳴器設定統一收進 PDU「進階」視窗，並統一「鎖定／進階」按鈕視覺風格。
-- **Log 卡片精簡**　將較少變動的「Log 輸出資料夾路徑與瀏覽」收進終端設定，主畫面聚焦於錄製狀態、檔名前綴、時間戳與「新開 Log／開啟資料夾」。
-- **頂部工具列與狀態列升級**　頂部狀態改為柔和狀態色膠囊（已連線亮淡綠底＋發光綠點 `● Telnet`／`● PDU`，未連線為淡灰空心圓）；原「測試連線狀態」改為純圖示按鈕（懸停提示「偵測裝置」）；底部「巨集 TTL」改為精簡「**▶ 腳本**」按鈕。
+- **動態品牌狀態圖示**　左上角 38px 品牌圖示升級為即時動態雙眼狀態燈：左眼 `>_` 反映 Console 狀態、右眼 `⏻` 反映 PDU 狀態（關閉 PDU 時右眼淡化），旁配極簡無框單行狀態字，懸停顯示完整兩行細節。
+- **三分頁卡片化「設定」視窗**　將原本冗長的設定重整為「一般」「終端機」「更新與診斷」三分頁，並支援鍵盤左右方向鍵切換與 `height: fit-content` 緊湊排版。
+- **QA 操作防呆升級**　多孔 PDU 捲動時，電源鍵正上方固定顯示 `已選 Port N（機台名）· ON/OFF` 且點擊即可自動捲回該孔；「自訂行列」未按套用直接按 `Esc` 會還原開啟前尺寸。
+- **視覺層次、圖示語意與高對比優化**　淺色模式 `AC Cycle`／`Power ON`／`Power OFF` 文字加深加粗至 WCAG 6:1 以上；`Console` 卡片改為自然高度並常駐右上角 `↻`（連線 Telnet 時也能背景重掃 COM）；次要按鈕（`鎖定`/`進階`/`✎ 命名`）改為無框輕量樣式；全域偵測換為 `ScanSearch`、設定換為齒輪 `Settings`、腳本鈕換為程式文件 `FileCode`、Telnet 帳密送出改為 `✈` 修正雙鑰匙問題。
 
 ## 驗證
 
@@ -19,4 +19,4 @@
 
 EXE SHA-256
 
-    BEF1C96293FF0FDCBC5E9E972F5F0EA93AA2B77080BE17C9A2D7A182E0491182
+    1C3923BB3DF28233DE54B7BB7F5740D1D3BF96B5882E888732D842D81F8987EC
