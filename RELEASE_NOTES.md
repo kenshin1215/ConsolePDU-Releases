@@ -1,20 +1,17 @@
-# ConsolePDU V1.2 · 圓角卡片介面、PDU 插座命名與中斷並更新 · Windows x64 正式版
+# ConsolePDU V1.3 · 側欄與工具列全面極簡化 · Windows x64 正式版
 
-作者 [@kenshin1215](https://github.com/kenshin1215) · 正式發行版（內部版號 `1.2.0`）
+作者 [@kenshin1215](https://github.com/kenshin1215) · 正式發行版（內部版號 `1.3.0`）
 
-**[下載 ConsolePDU.exe](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v1.2.0/ConsolePDU.exe)** · [TTL 寫檔範例](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.2.0/examples/ttl-log.ttl) · [指令手冊](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.2.0/docs/TTL_COMMANDS.md) · [驗收步驟](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.2.0/TESTING.md)
+**[下載 ConsolePDU.exe](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v1.3.0/ConsolePDU.exe)** · [TTL 寫檔範例](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.3.0/examples/ttl-log.ttl) · [指令手冊](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.3.0/docs/TTL_COMMANDS.md) · [驗收步驟](https://github.com/kenshin1215/ConsolePDU-Releases/blob/v1.3.0/TESTING.md)
 
-> **舊版使用者可直接升級**：開啟 V1.1（或更早版本）後，中斷連線並在設定點擊「檢查更新」（或重新開啟程式自動更新）即可驗證簽章並一鍵升級至 **V1.2**。
+> **舊版使用者可直接升級**：開啟 V1.2 後，於設定點擊「檢查更新」（若連線中可直接按「**中斷並更新**」確認後自動升級）即可驗證簽章並一鍵更新至 **V1.3**。
 
-## 自 V1.1 以來的變更
+## 自 V1.2 以來的變更
 
-- **圓角卡片化與雙模式柔化配色**　左側 `Console`／`PDU`／`Log` 改為三張獨立浮起圓角卡片，終端機加上 12px 圓角內嵌框；淺色升級為「霧藍晨光（Nordic Mist）」、深色升級為「柔霧炭灰（Soft Nord Dim）」，並自動遷移舊版純黑終端設定。
-- **標題圖示一體化**　側欄三區標題圖示統一為圓角方框家族（Console `[>_]`、PDU `[⏻]`、Log `[≡]`），與左上角品牌圖示風格一致。
-- **PDU 插座自訂機台名稱**　新增「命名插座」按鈕（亦可在任一 Port 格子按右鍵命名），依 PDU IP 自動記憶；Port 格子、已選狀態列以及斷電／AC 重開確認視窗皆會直接顯示機台名稱，避免切錯電源。
-- **PDU 面板精簡**　將較少使用的「讀取蜂鳴器／靜音」移入 PDU 標題旁的「進階」視窗（與本機診斷整合），並將標籤簡化為固定「靜音」核取方塊。
-- **底部複製鍵與精簡快捷列**　移除底部 `DEL`、`ESC`、`F2`、`F10`（仍可由鍵盤圖示開啟完整按鍵表），將帶文字的「複製」鍵移至 `Ctrl 直送` 旁，反白選取文字時自動亮起提示且點擊不遺失選取。
-- **巨集進度即時顯示**　巨集執行中按鈕改顯示 `停止 · L行號 · 秒數s`，一眼掌握執行位置與耗時。
-- **連線中「中斷並更新」**　連線中偵測到新版本時，設定視窗顯示 `可更新至 vX.Y（目前連線中）` 並提供「中斷並更新」按鈕，先經使用者二次確認後才停止巨集、中斷連線並自動更新。
+- **Console 卡片極簡化**　移除「連線」按鈕多餘插頭圖示並修正 Telnet 帳密列對齊；「掃描 COM」縮成小 `↻` 鈕且僅在 Serial 模式顯示；Telnet 選填帳密預設收合（點 `🔑` 展開，SSH 維持直接顯示）；「顯示 PDU 面板」（預設開啟）與「掃描 COM 時送 Enter 探測」收進終端設定。
+- **PDU 卡片重整**　「`已選 Port` ＋ 小巧 `✎ 命名`」整合於同一排；電源操作列精簡為等寬 **`AC Cycle`**／**`Power ON`**／**`Power OFF`**；手動 AC Cycle 斷電等待秒數與蜂鳴器設定統一收進 PDU「進階」視窗，並統一「鎖定／進階」按鈕視覺風格。
+- **Log 卡片精簡**　將較少變動的「Log 輸出資料夾路徑與瀏覽」收進終端設定，主畫面聚焦於錄製狀態、檔名前綴、時間戳與「新開 Log／開啟資料夾」。
+- **頂部工具列與狀態列升級**　頂部狀態改為柔和狀態色膠囊（已連線亮淡綠底＋發光綠點 `● Telnet`／`● PDU`，未連線為淡灰空心圓）；原「測試連線狀態」改為純圖示按鈕（懸停提示「偵測裝置」）；底部「巨集 TTL」改為精簡「**▶ 腳本**」按鈕。
 
 ## 驗證
 
@@ -22,4 +19,4 @@
 
 EXE SHA-256
 
-    F4C239754EADFA7383ABEEA3401CCB50D6151CD3AF9B7F8A08FDC24EB8A9C8DC
+    BEF1C96293FF0FDCBC5E9E972F5F0EA93AA2B77080BE17C9A2D7A182E0491182
