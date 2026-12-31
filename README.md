@@ -1,13 +1,16 @@
-# ConsolePDU V1.1
+# ConsolePDU V1.2
 
 Windows 10/11 x64 工程用終端機與選配 PDU 控制工具 · 作者 [@kenshin1215](https://github.com/kenshin1215)
 
-**正式版 V1.1（內部版號 1.1.0）。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v1.1.0/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
+**正式版 V1.2（內部版號 1.2.0）。** [下載單一 EXE](https://github.com/kenshin1215/ConsolePDU-Releases/releases/download/v1.2.0/ConsolePDU.exe) · [版本說明](RELEASE_NOTES.md) · [測試步驟](TESTING.md) · [回報問題](https://github.com/kenshin1215/ConsolePDU-Releases/issues)
 
 請將 EXE 存在可寫入的新資料夾。首次測試請先移除非測試用途的串口設備。需要系統已具備 Microsoft Edge WebView2 Runtime，實體 Serial 另需轉接器驅動。執行時無需外網或安裝開發套件。GNU 版本會在 %LOCALAPPDATA%/ConsolePDU/runtime 快取內嵌的 Microsoft WebView2 載入器，每次載入前核對內容。Windows 需要允許寫入使用者資料夾。未使用 Windows Authenticode 簽署。
 
 ## 本版重點
 
+- **圓角卡片化與霧藍／柔霧炭灰護眼配色**　左側 `Console`／`PDU`／`Log` 改為三張獨立浮起圓角卡片、終端機加 12px 圓角內嵌框；淺色採霧藍晨光（Nordic Mist）、深色採柔霧炭灰（Soft Nord Dim），並將三區標題圖示統一為圓角方框家族（`[>_]`／`[⏻]`／`[≡]`）。
+- **PDU 插座自訂名稱與進階收納**　可點「命名插座」或在 Port 格子按右鍵設定機台別名（依 PDU IP 自動記憶），Port 格子與斷電／AC 重開確認視窗同步顯示機台名稱；「讀取蜂鳴器／靜音」收進 PDU「進階」視窗，主畫面更精簡。
+- **底部複製鍵、精簡快捷列、巨集進度與中斷並更新**　移除 `DEL`/`ESC`/`F2`/`F10`，將帶文字的「複製」鍵移至底部 `Ctrl 直送` 旁（反白文字自動高亮）；巨集執行中同步顯示行號與秒數（`停止 · L行號 · 秒數s`）；連線中偵測到新版時，設定內提供「中斷並更新」（二次確認後自動中斷並更新）。
 - **柔和護眼淺色模式與版面精簡**　淺色介面改為暖霧灰底＋護眼微暖米白終端（`#f4f5f2`）＋低飽和鼠尾草綠／霧海藍／柔暖琥珀按鈕；側欄標題統一精簡為 `Console`／`PDU`／`Log`，並精簡底部快捷列只保留常用 BIOS 鍵（`DEL`、`ESC`、`F2`、`F10`）、鍵盤面板與 `Ctrl 直送`。
 - **巨集執行期間 PDU 狀態即時更新**　執行 `pdu_cycle` 等巨集指令期間保留唯讀 5 秒輪詢，復電後插座燈號自動更新回綠燈 `ON`，同時維持面板鎖定不誤觸。
 - **內建硬體巨集與三層 PDU 防誤觸鎖定**　新增專屬巨集指令 `pdu_on`／`pdu_off`／`pdu_cycle`／`pdu_status`、`key`、`waitln`、`screenshot`，並附 AC Power Cycle、Warm Reboot、BIOS／Shell 讀值三組一鍵範本；含 PDU 指令的巨集啟動時自動拍下目標快照並鎖定側欄 PDU 面板，平時亦可手動按「鎖定」防誤改。
